@@ -29,19 +29,16 @@ This problem applies foundational mathematical principles:
 2. **Qualitative Shape:**
    The function rises from $-\infty$ to a local peak at $x = -2$, drops down to a local valley at $x = 1$, and then rises toward $+\infty$.
    ```text
-   y
-   ^
-   |            * (-2, 10/3) local max
-   |          /   \
-   |        /       \
-   0 -----/-----------* (0,0)--------------------/-------------> x
-   |                    \                      /
-   |                      \                  /   right tail rises
-   |                        \              /     toward +inf
-   |                          \          /
-   |                            * - - - '
-   |                         (1, -7/6)
-   |                         local min (bottom of valley)
+   y^                      |
+          * (-2,10/3) local|maximum
+           `-.             |
+              `-.          |
+   0 ----------------------* (0,0) ----------------                -> x
+                           | \.
+                           |    `-.
+                           |       `--* (1,-7/6) local minimum
+                           |             `----. -> +infinity
+                           y-axis x=0
    ```
    The peak and valley coordinates shown are for the particular antiderivative $g$ below. For the derivative information alone, the same qualitative shape may be shifted vertically.
 

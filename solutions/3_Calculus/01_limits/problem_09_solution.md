@@ -31,21 +31,25 @@ This problem applies foundational mathematical principles:
    - As $x \to 2^+$, the curve stays above the $x$-axis and shoots vertically upward toward $+\infty$ directly along the right side of $x = 2$. Far to the right ($x \to +\infty$), it approaches $y = 0$ from above.
 
    ```text
-                           y
-                           ^                     : x = 2 (vertical asymptote)
-                           |                     :  |
-                           |                     :  |
-                           |                     :  |   right branch
-                           |                     :   \  approaches +inf as x->2+
-                           |                     :    \______  approaches y=0
-   <-----------------------+---------------------:--------------------> x
-               ______      |                     :
-      approaches y=0 \     |                     :
-                      \    |                     :
-                       \   |   left branch       :  |
-                        \  |   approaches -inf   :  |
-                         \ |   as x->2-          :  |
-                          \|                     :  v  descends to -inf
+   y
+   ^                                  : x=2
+   |                                  :  |\
+   |                                  :  | \
+   |                                  :  |  \____ approaches 0+
+   0 ---------------------------------:--|-----------------------> x
+   |            \                     :  |
+   |              \                   :  |
+   |                \                 :  |
+   |                  \               :  |
+   |                    \             :  |
+   |                      \           :  |
+   |                        \         :  |
+   |                          \       :  |
+   |                            \     :  |
+   |                              \   :  |
+   |                                \ :  |
+   |                                 v:  |
+   |              approaches 0-     -infinity
    ```
    The horizontal axis is $y=0$: both branches approach it far from $x=2$ (from below on the left and above on the right). The dashed vertical guide marks the asymptote.
 

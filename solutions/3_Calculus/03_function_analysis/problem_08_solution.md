@@ -44,17 +44,18 @@ This problem applies foundational mathematical principles:
 
    ```text
    y
-   ^   \                                                         /
-   |    \                                                       /   rises to +inf
-   |     \                                                     /
-   0 -----*-----------*------------* (0,0) max -------*-------*-------> x
-   |     (-2,0)        \          / \                /      (2,0)
-   |                    •        /   \              •   inflections at x = ±√(2/3)
-   |                     \      /     \            /
-  -4                      * - -'       '- - - - - *
-                       (-√2,-4)                  (√2,-4)
-                       local min                 local min
+   ^  \                         |                         /
+   |   \                        |                        /
+   0 ---*-----------------------*-----------------------*----> x
+      (-2,0)                  (0,0)                  (2,0)
+          \         •         / \         •         /
+           \       /           |           \       /
+            \     /            |            \     /
+             *---'             |             `---*
+          (-sqrt(2),-4)        |         (sqrt(2),-4)
+                           y-axis x=0
    ```
+   The curve is symmetric about the $y$-axis. Each inflection marker lies between a minimum and the central maximum, in the order $-2<-\sqrt2<-\sqrt{2/3}<0<\sqrt{2/3}<\sqrt2<2$.
 
 ## 4. Verification and Consistency Checks
 The analytical derivation is verified through algebraic consistency, dimensional checking, and direct substitution back into the governing problem definitions.

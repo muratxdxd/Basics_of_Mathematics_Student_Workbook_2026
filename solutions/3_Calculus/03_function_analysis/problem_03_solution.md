@@ -33,23 +33,21 @@ This problem applies foundational mathematical principles:
    The function is **strictly decreasing on $(-\infty, 2)$** and **strictly decreasing on $(2, \infty)$**. It has no local extrema.
 
 5. **Sketch:**
-   Both branches are strictly decreasing. The left branch starts near $y=1$ as $x \to -\infty$, passes through $(-1,0)$ and the $y$-intercept $(0,-1/2)$ on the $y$-axis below $y=0$, and falls to $-\infty$ as $x \to 2^-$. The right branch descends from $+\infty$ near $x=2^+$ toward the horizontal asymptote $y=1$ from above:
+   Both branches are strictly decreasing. The y-axis passes through $(0,-1/2)$, to the left of the vertical asymptote $x=2$. The left branch passes through $(-1,0)$ and $(0,-1/2)$ before tending to $-\infty$; the right branch remains above $y=1$ and decreases from $+\infty$ toward that horizontal asymptote.
    ```text
    y
-   ^                                   : x = 2 (vertical asymptote)
-   |                                   :   |
-   |                                   :   |   right branch descends
-   |                                   :    \  from +inf
-   1 - - - - - - - - - - - - - - - - - : - - \ - - - - - - - > y = 1 (horizontal asymptote)
-   |      left branch                  :      \______
-   0 ---------*------------------------:---------------------> x
-   |       (-1,0)   \                  :
-   |                 * (0,-1/2)        :
-   |                  \                :
-   |                   \               :   left branch
-   |                    \              :   falls to -inf
-   |                     |             :   as x -> 2-
-   |                     v             :
+   ^                                  : x=2
+   |                                  :  |\
+   | y=1 - - - - - - - - - - - - - - : -|--\____ approaches 1+
+   |   .......\                       :  |
+   |           `-.                    :  |
+   0 -------------*-------+-----------:--|---------------------> x
+                (-1,0)     |           :  |
+   |                      * (0,-1/2)  :  |
+   |                         `-.       :  |
+   |                            `-.    :  |
+   |                               `-v :  |
+   |                          tends to -infinity
    ```
    As $x\to2^-$ the left branch falls to $-\infty$; as $x\to2^+$ the right branch descends from $+\infty$ toward the horizontal asymptote.
 

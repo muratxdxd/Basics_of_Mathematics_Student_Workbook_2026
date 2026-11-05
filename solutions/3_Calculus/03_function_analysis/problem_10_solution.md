@@ -52,17 +52,19 @@ This problem applies foundational mathematical principles:
 
    ```text
    y
-   ^                                  * (1, 1/2) max
-   |                               . - ' \
-   |                             . '      • (√3, √3/4) inflection
-   |                           . '          \______  approaches y=0
-   0 - - - - - - - - - - - - - * (0,0) - - - - - - - - - - - - - - > x  (y=0 asymptote)
-   |                 ______/   :
-   |      • (-√3, -√3/4)      :   [entire negative part in x < 0]
-   |        \   . '           :   [entire positive part in x > 0]
-   |          * (-1, -1/2) min:
-   |          (global min)    :
+   ^                              |    * (1,1/2)
+   |                              |  .' `-.
+   |                              |.'     `-. • (sqrt(3),sqrt(3)/4)
+   0 . . . . . . . . . . . . . . *-'|--------------------------> x
+   |  \                         (0,0)|
+   |    `-.                     |    |
+   |       `-.  •               |    |
+   |          `-.               |    |
+   |             * (-1,-1/2)    |    |
+   |               `-.          |    |
+   |                  `---------|    |
    ```
+   The vertical axis passes through the origin. The negative branch stays left of it, reaching its minimum before rising to $(0,0)$; the positive branch rises to $(1,1/2)$ and then falls toward $y=0$. The feature order is $-\sqrt{3}<-1<0<1<\sqrt{3}$.
    The key $x$-coordinates appear in exact horizontal order: $-\sqrt{3} < -1 < 0 < 1 < \sqrt{3}$ (inflection, minimum, central inflection, maximum, inflection).
 
 ## More Difficult Problems
