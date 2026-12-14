@@ -33,6 +33,25 @@ Sketch the graph based on the results and mark the critical points.
 4. **Inflection Point:**
    $$f''(x) = 6x - 6 = 0 \implies x = 1, \qquad f(1) = 1 - 3 + 2 = 0 \implies (1, 0).$$
 
+5. **Sketch:**
+   The cubic curve rises from $-\infty$ to the local maximum at $(0,2)$, decreases through the inflection point at $(1,0)$ to the local minimum at $(2,-2)$, and then rises continuously toward $+\infty$ for all $x > 2$:
+   ```text
+                            y
+                            ^
+                        2   * (0,2) local maximum
+                          .'|\
+                        .'  | \
+                       /    |  \
+   -------------------/-----0---* (1,0)------------------------> x
+                     /      |    \
+                    /       |     \
+                   /       -2      * (2,-2) local minimum
+                  /         |       \____ rises to +infinity
+                           x=0
+         increasing on (-infinity,0), decreasing on (0,2),
+                     increasing on (2,infinity)
+   ```
+
 ---
 
 ### Problem 2. A Parabola from the Perspective of the Derivative
@@ -86,6 +105,26 @@ Finally, sketch a graph consistent with all the information obtained.
    $$f'(x) = \frac{1(x - 2) - (x + 1)(1)}{(x - 2)^2} = \frac{x - 2 - x - 1}{(x - 2)^2} = -\frac{3}{(x - 2)^2}.$$
    Since $(x - 2)^2 > 0$ for all $x \in D_f$, $f'(x) < 0$ everywhere on its domain.
    The function is **strictly decreasing on $(-\infty, 2)$** and **strictly decreasing on $(2, \infty)$**. It has no local extrema.
+
+5. **Sketch:**
+   Both branches are strictly decreasing. The y-axis passes through $(0,-1/2)$, to the left of the vertical asymptote $x=2$. The left branch passes through $(-1,0)$ and $(0,-1/2)$ before tending to $-\infty$; the right branch remains above $y=1$ and decreases from $+\infty$ toward that horizontal asymptote.
+   ```text
+                          y
+                          ^              : x=2
+                          |              :  \  right branch (strictly above y=1)
+                          |              :   `-.____ approaches y=1+
+   y=1  - - - - - - - - - |- - - - - - - : - - - - - - - - - - - -
+             `-.          |              :
+                `-.       |              :
+   0 --------------*------+--------------:-------------------------> x
+                 (-1,0)   |              :
+                          * (0,-1/2)     :
+                          |  `-.         :
+                          |     `-.      :
+                          |        `-v   :
+                          |     tends to -infinity
+   ```
+   As $x\to2^-$ the left branch falls to $-\infty$; as $x\to2^+$ the right branch descends from $+\infty$ toward the horizontal asymptote.
 
 ---
 
@@ -145,7 +184,7 @@ Also examine the behavior as $x\to\infty$ and explain how the limit affects the 
      $$f(1) = 1 \cdot e^{-1} = \frac{1}{e} \approx 0.3679 \implies \left(1, \frac{1}{e}\right).$$
 
 3. **Behavior as $x \to \infty$:**
-   $$\lim_{x\to\infty} x e^{-x} = \lim_{x\to\infty}\frac{x}{e^x} = \lim_{x\to\infty}\frac{1}{e^x} = 0 \quad (\text{by l'Hôpital's Rule}).$$
+   $$\lim_{x\to\infty} x e^{-x} = \lim_{x\to\infty}\frac{x}{e^x} = \lim_{x\to\infty}\frac{1}{e^x} = 0 \quad (\text{by l'HÃ´pital's Rule}).$$
    Also notice that for all $x > 0$, $f(x) > 0$.
    - **Effect on the graph:** After reaching its peak at $\left(1, \frac{1}{e}\right)$, the graph decreases smoothly, asymptotically flattening against the horizontal axis $y = 0$ from above without ever crossing it. (An inflection point occurs at $x = 2$, where $f''(x) = (x-2)e^{-x} = 0$, transitioning the curve from concave down to concave up).
 
@@ -198,9 +237,7 @@ Include the endpoints of the interval and compare the function values at the cri
    $$x_1 = \frac{\pi}{4}, \qquad x_2 = \frac{5\pi}{4}.$$
 
 2. **Monotonicity Intervals:**
-   - On $\left[0, \frac{\pi}{4}\right)$: $\cos x > \sin x \implies f'(x) > 0 \implies$ **increasing**.
-   - On $\left(\frac{\pi}{4}, \frac{5\pi}{4}\right)$: $\cos x < \sin x \implies f'(x) < 0 \implies$ **decreasing**.
-   - On $\left(\frac{5\pi}{4}, 2\pi\right]$: $\cos x > \sin x \implies f'(x) > 0 \implies$ **increasing**.
+   The sign of $f'(x)=\cos x-\sin x$ is positive on $\left[0,\frac{\pi}{4}\right)$, negative on $\left(\frac{\pi}{4},\frac{5\pi}{4}\right)$, and positive on $\left(\frac{5\pi}{4},2\pi\right]$. Thus $f$ increases, then decreases, then increases on those respective intervals. The derivative is zero at the two interior critical points; the endpoints are included in the closed domain but are not interior critical points.
 
 3. **Evaluate Function at Critical Points and Endpoints:**
    - At left endpoint $x = 0$: $f(0) = \sin 0 + \cos 0 = 1$.
@@ -209,6 +246,11 @@ Include the endpoints of the interval and compare the function values at the cri
    - At critical point $x = \frac{5\pi}{4}$:
      $$f\left(\frac{5\pi}{4}\right) = \sin\frac{5\pi}{4} + \cos\frac{5\pi}{4} = -\frac{\sqrt{2}}{2} - \frac{\sqrt{2}}{2} = -\sqrt{2} \approx -1.414 \quad (\textbf{Absolute Minimum}).$$
    - At right endpoint $x = 2\pi$: $f(2\pi) = \sin 2\pi + \cos 2\pi = 1$.
+
+4. **Why These Are Absolute Extrema:**
+   Since $f$ is continuous on the closed, bounded interval $[0,2\pi]$, the Extreme Value Theorem guarantees that it attains an absolute maximum and minimum there. Any such extremum must occur at an interior critical point or at an endpoint, so the four values above are the complete candidate list. Explicitly,
+   $$-\sqrt{2}<1<\sqrt{2}.$$
+   Therefore the least candidate value, $-\sqrt2$, is the absolute minimum at $x=5\pi/4$, and the greatest, $\sqrt2$, is the absolute maximum at $x=\pi/4$.
 
 ---
 
@@ -226,6 +268,7 @@ find the local extrema, intervals of convexity and concavity, and inflection poi
    Critical points: $x = -\sqrt{2}, 0, \sqrt{2}$.
    - At $x = \pm\sqrt{2}$: $f(\pm\sqrt{2}) = (\sqrt{2})^4 - 4(\sqrt{2})^2 = 4 - 8 = -4 \implies$ **Local Minima** at $(-\sqrt{2}, -4)$ and $(\sqrt{2}, -4)$.
    - At $x = 0$: $f(0) = 0 \implies$ **Local Maximum** at $(0, 0)$.
+   The second-derivative test confirms these classifications: $f''(0)=-8<0$, so $(0,0)$ is a local maximum, while $f''(\pm\sqrt2)=16>0$, so both points with $x=\pm\sqrt2$ are local minima. Equivalently, $f'$ changes from negative to positive at $-\sqrt2$, positive to negative at $0$, and negative to positive at $\sqrt2$.
 
 2. **Second Derivative, Inflection Points, and Convexity:**
    $$f''(x) = 12x^2 - 8 = 4(3x^2 - 2).$$
@@ -236,6 +279,31 @@ find the local extrema, intervals of convexity and concavity, and inflection poi
    **Inflection Points:**
    $$f\left(\pm\sqrt{\frac{2}{3}}\right) = \left(\frac{2}{3}\right)^2 - 4\left(\frac{2}{3}\right) = \frac{4}{9} - \frac{8}{3} = -\frac{20}{9} \approx -2.22.$$
    Points: $\left(-\sqrt{\frac{2}{3}}, -\frac{20}{9}\right)$ and $\left(\sqrt{\frac{2}{3}}, -\frac{20}{9}\right)$.
+   The sign changes of $f''$ at both roots show that the concavity changes there; the graph is concave up outside those roots and concave down between them.
+
+3. **W-shaped Sketch (features in left-to-right order):**
+   The curve is symmetric about the $y$-axis, forms a complete W-shape, and rises toward $+\infty$ as $x \to \pm\infty$ beyond both minima. In left-to-right order:
+   - Outer left arm descends from $+\infty$, crossing the $x$-axis at $x = -2$.
+   - Reaches local minimum at $(-\sqrt{2}, -4)$.
+   - Changes curvature at inflection point $\left(-\sqrt{\frac{2}{3}}, -\frac{20}{9}\right)$.
+   - Reaches local maximum at $(0, 0)$.
+   - Changes curvature at inflection point $\left(\sqrt{\frac{2}{3}}, -\frac{20}{9}\right)$.
+   - Reaches local minimum at $(\sqrt{2}, -4)$.
+   - Outer right arm rises from the minimum, crossing the $x$-axis at $x = 2$, and continues upward toward $+\infty$.
+
+   ```text
+                                 y
+      \                          ^                          /
+       \                         |                         /
+     ---*------------------------*------------------------*----> x
+      (-2,0)                   (0,0)                    (2,0)
+         \           •          /|\          •           /
+          \        .'          / | \          `.        /
+           \     .'              |              `.     /
+            *---'                |                `---*
+        (-sqrt(2),-4)        y-axis x=0           (sqrt(2),-4)
+   ```
+   The curve is symmetric about the $y$-axis. Each inflection marker lies between a minimum and the central maximum, in the order $-2<-\sqrt2<-\sqrt{2/3}<0<\sqrt{2/3}<\sqrt2<2$.
 
 ---
 
@@ -307,6 +375,28 @@ Include the domain, symmetry, zeros, limits, monotonicity, extrema, and convexit
    - Convex on $(-\sqrt{3}, 0)$ and $(\sqrt{3}, \infty)$.
    Inflection coordinates: $\left(-\sqrt{3}, -\frac{\sqrt{3}}{4}\right)$, $(0, 0)$, and $\left(\sqrt{3}, \frac{\sqrt{3}}{4}\right)$.
 
+7. **Qualitative Sketch:**
+   The graph is odd (origin-symmetric) and consists of two connected parts meeting at $(0,0)$:
+   - The negative part lies entirely in $x < 0$: it approaches $y=0$ as $x \to -\infty$, passes inflection point $(-\sqrt{3}, -\sqrt{3}/4)$, reaches its global minimum at $(-1, -1/2)$, and rises strictly within $x < 0$ to the origin $(0,0)$.
+   - The positive part lies entirely in $x > 0$: it rises from $(0,0)$ to its global maximum at $(1, 1/2)$, passes inflection point $(\sqrt{3}, \sqrt{3}/4)$, and decreases asymptotically toward $y=0$ as $x \to +\infty$.
+
+   ```text
+                                      y
+                                      ^
+                                      |     * (1,1/2)
+                                      |   .' `-.
+                                      | .'      `-. • (sqrt(3),sqrt(3)/4)
+                                      |'           `-. . . . . . . y=0
+   0  . . . . . `-.-------------------*-------------------------------> x
+                   `-.              .'| (0,0)
+           (-sqrt(3),-sqrt(3)/4) • '  |
+                       `-.      .'    |
+                          `-.*-'      |
+                         (-1,-1/2)    |
+   ```
+   The vertical axis passes through the origin. The negative branch stays left of it, reaching its minimum before rising to $(0,0)$; the positive branch rises to $(1,1/2)$ and then falls toward $y=0$. The feature order is $-\sqrt{3}<-1<0<1<\sqrt{3}$.
+   The key $x$-coordinates appear in exact horizontal order: $-\sqrt{3} < -1 < 0 < 1 < \sqrt{3}$ (inflection, minimum, central inflection, maximum, inflection).
+
 ---
 
 ## More Difficult Problems
@@ -361,6 +451,21 @@ First sketch $x^2-4$, then explain the effect of the absolute value. Indicate th
    $$f(x) = |x^2 - 4| = \begin{cases} x^2 - 4, & \text{if } |x| \ge 2, \\ 4 - x^2, & \text{if } |x| < 2. \end{cases}$$
    The absolute value leaves the positive portions ($|x| \ge 2$) unchanged, while reflecting the negative dip ($x \in (-2, 2)$) vertically across the $x$-axis, turning the valley at $(0, -4)$ into an inverted parabolic peak at $(0, 4)$.
 
+   ```text
+   Original: y = x^2 - 4                       After absolute value: y = |x^2 - 4|
+                     y                                             y
+      \              ^              /              \               ^              /
+       \             |             /                \              * (0,4)       /
+        \            |            /                  \           .' `.          /
+   ------*-----------+-----------*-----> x     -------*---------'--+--`--------*-----> x
+       (-2,0)       x=0        (2,0)                (-2,0)        x=0        (2,0)
+          \          |          /                                  |
+           `-.       |       .-'                                   |
+              `----._*_.----'                                      |
+                   (0,-4)
+   ```
+   In the original graph, the parabola has outer arms rising toward $+\infty$ for $|x| > 2$ and a negative dip with vertex $(0,-4)$. Applying the absolute value leaves the outer arms unchanged (since $x^2-4 \ge 0$) and reflects the negative dip across the $x$-axis into an upward arch with peak $(0,4)$, joining the outer arms at the sharp corners $(-2,0)$ and $(2,0)$.
+
 3. **Points Where the Derivative Does Not Exist:**
    The derivative does not exist at **$x = -2$** and **$x = 2$**.
    - **Analytical Justification at $x = 2$:**
@@ -384,23 +489,24 @@ Find the maximum and the behavior at the ends of the domain. Explain which infor
 1. **Domain and Zeros:**
    - Domain: $D_f = (0, \infty)$.
    - Zero: $\ln x = 0 \iff x = 1 \implies (1, 0)$.
-   - Sign: $f(x) < 0$ for $x \in (0, 1)$, and $f(x) > 0$ for $x \in (1, \infty)$.
+   - Since $x>0$ throughout the domain, the denominator is positive; therefore the sign of $f(x)=\ln(x)/x$ is determined by the numerator $\ln x$. Thus $f(x)<0$ on $(0,1)$ and $f(x)>0$ on $(1,\infty)$.
 
 2. **Behavior at Ends of Domain:**
    - As $x \to 0^+$:
      $$\lim_{x\to0^+}\frac{\ln x}{x} = \frac{-\infty}{0^+} = -\infty.$$
-     Vertical asymptote: $x = 0$ (the $y$-axis).
+     The graph diverges to $-\infty$, so $x=0$ is a vertical asymptote.
    - As $x \to \infty$:
-     $$\lim_{x\to\infty}\frac{\ln x}{x} = \lim_{x\to\infty}\frac{\frac{1}{x}}{1} = 0 \quad (\text{by l'Hôpital's Rule}).$$
-     Horizontal asymptote: $y = 0$ as $x \to \infty$.
+     $$\lim_{x\to\infty}\frac{\ln x}{x} = \lim_{x\to\infty}\frac{\frac{1}{x}}{1} = 0 \quad (\text{by l'HÃ´pital's Rule}).$$
+     Since the limit is finite, $y=0$ is a horizontal asymptote as $x\to\infty$. These two endpoint limits establish the vertical and horizontal asymptotes, respectively.
 
 3. **Derivative, Monotonicity, and Maximum:**
    $$f'(x) = \frac{\left(\frac{1}{x}\right)x - (\ln x)(1)}{x^2} = \frac{1 - \ln x}{x^2}.$$
-   Critical point: $1 - \ln x = 0 \iff \ln x = 1 \iff x = e \approx 2.718$.
+   Because $x^2>0$ on the domain, the sign of $f'$ is determined by its numerator $1-\ln x$. The unique critical point is $x=e\approx2.718$.
    - On $(0, e)$: $1 - \ln x > 0 \implies f'(x) > 0 \implies$ **strictly increasing**.
    - On $(e, \infty)$: $1 - \ln x < 0 \implies f'(x) < 0 \implies$ **strictly decreasing**.
    - **Absolute Maximum:** At $x = e$,
      $$f(e) = \frac{\ln e}{e} = \frac{1}{e} \approx 0.3679 \implies \left(e, \frac{1}{e}\right).$$
+     The derivative changes from positive to negative there, so this point is a maximum. Together with the endpoint limits $-\infty$ and $0$, and the strict monotonicity on either side, this is the global maximum on $(0,\infty)$.
 
 4. **Curvature and Inflection:**
    $$f''(x) = \frac{\left(-\frac{1}{x}\right)x^2 - (1 - \ln x)(2x)}{x^4} = \frac{-x - 2x + 2x\ln x}{x^4} = \frac{2\ln x - 3}{x^3}.$$
@@ -412,6 +518,7 @@ Find the maximum and the behavior at the ends of the domain. Explain which infor
    - Global peak at $\left(e, \frac{1}{e}\right)$.
    - Inflection point at $x = e^{3/2}$ where concavity changes from downward to upward.
    - Long right-hand tail remaining positive while asymptotically approaching $y = 0$.
+   At the inflection point, $f''$ changes from negative to positive, so the graph changes from concave down to concave up.
 
 ---
 
@@ -438,6 +545,19 @@ verify that $g'(x)=(x-1)(x+2)$, and compare the specific graph with the earlier 
 
 2. **Qualitative Shape:**
    The function rises from $-\infty$ to a local peak at $x = -2$, drops down to a local valley at $x = 1$, and then rises toward $+\infty$.
+   ```text
+                            y
+                            ^          / rises to +infinity
+         * (-2,10/3)        |         /
+       .' `-.  local max    |        /
+      /      `-.            |       /
+   --/----------`-.---------*------/------------> x
+    /              `-.    (0,0)   /
+   /                  `-.   |    /
+                         `--*---'
+                         (1,-7/6) local min
+   ```
+   The peak and valley coordinates shown are for the particular antiderivative $g$ below. For the derivative information alone, the same qualitative shape may be shifted vertically.
 
 3. **Verify $g'(x)$:**
    $$g(x) = \frac{x^3}{3} + \frac{x^2}{2} - 2x.$$
@@ -451,6 +571,7 @@ verify that $g'(x)=(x-1)(x+2)$, and compare the specific graph with the earlier 
      $$g(1) = \frac{1}{3} + \frac{1}{2} - 2 = \frac{5}{6} - 2 = -\frac{7}{6} \approx -1.17.$$
    - Intercept: $g(0) = 0$.
    The concrete graph of $g(x)$ has its peak at $\left(-2, \frac{10}{3}\right)$ and its valley at $\left(1, -\frac{7}{6}\right)$, perfectly validating the qualitative sketch deduced from the derivative.
+   Any other antiderivative of $(x-1)(x+2)$ on $\mathbb R$ differs from $g$ by an additive constant, since two antiderivatives of the same function on an interval differ by a constant. This changes only the vertical position of the graph, not its shape or the $x$-coordinates of its extrema.
 
 ---
 

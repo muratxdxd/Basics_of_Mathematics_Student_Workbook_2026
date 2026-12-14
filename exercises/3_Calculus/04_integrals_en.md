@@ -24,13 +24,6 @@ find one antiderivative $F(x)$. Write the entire family of antiderivatives, veri
 2. **Entire Family of Antiderivatives:**
    $$\int (3x^2 - 4x + 5)\,dx = x^3 - 2x^2 + 5x + C, \qquad C \in \mathbb{R}.$$
 
-3. **Verification by Differentiation:**
-   $$\frac{d}{dx}\left(x^3 - 2x^2 + 5x + C\right) = 3x^2 - 4x + 5 + 0 = f(x).$$
-   The derivative equals the original integrand.
-
-4. **Meaning of the Constant $C$:**
-   Because the derivative of any constant is zero ($\frac{d}{dx}C = 0$), adding a constant shifts the graph of the antiderivative vertically without changing its slope at any point $x$. On a connected interval, if two functions share the exact same derivative, their difference must be a constant. Thus, $C$ indexes all possible vertical offsets that satisfy the slope prescription $f(x)$.
-
 ---
 
 ### Problem 2. Powers, Roots, and the Domain
@@ -59,9 +52,6 @@ First rewrite the terms as powers, determine the domain of the original expressi
    Result:
    $$\int\left(2\sqrt{x}+\frac{3}{x^2}-x^{1/3}\right)\,dx = \frac{4}{3}x^{3/2} - \frac{3}{x} - \frac{3}{4}x^{4/3} + C, \qquad x > 0.$$
 
-4. **Verification by Differentiation:**
-   $$\frac{d}{dx}\left(\frac{4}{3}x^{3/2} - 3x^{-1} - \frac{3}{4}x^{4/3} + C\right) = \frac{4}{3}\left(\frac{3}{2}x^{1/2}\right) - 3\left(-1x^{-2}\right) - \frac{3}{4}\left(\frac{4}{3}x^{1/3}\right) = 2x^{1/2} + 3x^{-2} - x^{1/3} = 2\sqrt{x} + \frac{3}{x^2} - x^{1/3}.$$
-
 ---
 
 ### Problem 3. Recognizing Basic Antiderivatives
@@ -80,9 +70,6 @@ Match each term with a known derivative and verify the entire result with one di
 
 2. **Combine Results:**
    $$\int\left(2e^x+3\cos x-4\sin x\right)\,dx = 2e^x + 3\sin x + 4\cos x + C.$$
-
-3. **Verification by Differentiation:**
-   $$\frac{d}{dx}\left(2e^x + 3\sin x + 4\cos x + C\right) = 2e^x + 3\cos x + 4(-\sin x) + 0 = 2e^x + 3\cos x - 4\sin x.$$
 
 ---
 
@@ -105,9 +92,6 @@ Before calculating, identify a candidate for the new variable $u$ and show that 
    Substitute back $u = x^2 + 1$:
    $$= \frac{(x^2 + 1)^5}{5} + C.$$
 
-3. **Verification by Differentiation:**
-   $$\frac{d}{dx}\left(\frac{(x^2+1)^5}{5} + C\right) = \frac{1}{5} \cdot 5(x^2+1)^4 \cdot \frac{d}{dx}(x^2+1) = (x^2+1)^4 \cdot (2x) = 2x(x^2+1)^4.$$
-
 ---
 
 ### Problem 5. The Same Substitution in a Different Context
@@ -125,9 +109,6 @@ First compare the structure with Problem 4 and explain what is common despite th
 2. **Compute via Substitution:**
    Let $u = x^2 \implies du = 2x\,dx \implies x\,dx = \frac{1}{2}du$.
    $$\int x e^{x^2}\,dx = \int e^{x^2}(x\,dx) = \int e^u \left(\frac{1}{2}du\right) = \frac{1}{2}\int e^u\,du = \frac{1}{2}e^u + C = \frac{1}{2}e^{x^2} + C.$$
-
-3. **Verification:**
-   $$\frac{d}{dx}\left(\frac{1}{2}e^{x^2} + C\right) = \frac{1}{2}e^{x^2}\cdot(2x) = x e^{x^2}.$$
 
 ---
 
@@ -170,16 +151,13 @@ First write the product differentiation rule and, on that basis, explain the mea
    $$u(x)v(x) = \int u'(x)v(x)\,dx + \int u(x)v'(x)\,dx.$$
    Rearranging terms gives the **integration by parts formula**:
    $$\int u(x)v'(x)\,dx = u(x)v(x) - \int u'(x)v(x)\,dx.$$
-   Integration by parts transfers differentiation from one factor ($u$) to the other ($v'$), simplifying integrals where a power of $x$ can be diminished to a constant.
+   In this formula, $v'$ is integrated to obtain $v$, while $u$ is differentiated to obtain $u'$. Thus the derivative transfers from the $v$ factor to the $u$ factor, often simplifying an integral by reducing a power such as $x$ to a constant.
 
 2. **Compute $\int x e^x\,dx$:**
    Choose:
    - $u = x \implies u' = 1$.
    - $v' = e^x \implies v = e^x$.
    $$\int x e^x\,dx = x e^x - \int (1)e^x\,dx = x e^x - e^x + C = (x - 1)e^x + C.$$
-
-3. **Verification by Differentiation:**
-   $$\frac{d}{dx}\left((x - 1)e^x + C\right) = (1)e^x + (x - 1)e^x = e^x + xe^x - e^x = xe^x.$$
 
 ---
 
@@ -202,9 +180,6 @@ Before calculating, justify why it is convenient to differentiate $x$ and integr
    - $u = x \implies u' = 1$.
    - $v' = \cos x \implies v = \sin x$.
    $$\int x\cos x\,dx = x\sin x - \int (1)\sin x\,dx = x\sin x - (-\cos x) + C = x\sin x + \cos x + C.$$
-
-3. **Verification:**
-   $$\frac{d}{dx}(x\sin x + \cos x + C) = (1\cdot\sin x + x\cos x) - \sin x = x\cos x.$$
 
 ---
 
@@ -261,7 +236,10 @@ on $[0,2]$. Only then compute the integral exactly, compare the result with the 
 
 3. **Comparison and Error Detection:**
    - The exact value $4.667$ lies within the estimated range $[2, 10]$.
-   - **Errors detected by bounding checks:** Such checks instantly catch catastrophic mistakes like incorrect antiderivative powers (e.g. integrating $x^2 \to x^3$ without dividing by 3, yielding $10$), sign errors in the Fundamental Theorem of Calculus ($F(a) - F(b)$ instead of $F(b) - F(a)$, yielding negative numbers for a positive function), or arithmetic slips that produce values outside the geometrically allowable bounds.
+   - The displayed estimate is a weak bound because it uses only the minimum and maximum of the integrand. Since $1<x^2+1<5$ for every interior point $0<x<2$, continuity and strict inequality on the interior give the sharper conclusion
+     $$2<\int_0^2(x^2+1)\,dx<10.$$
+     In particular, the value $10$ is excluded; it would result from the mistake of using $x^3$ instead of $x^3/3$ as an antiderivative of $x^2$.
+   - A result inside these bounds is merely **consistent** with the estimate, not thereby proved correct. A result outside the bounds exposes an error; comparison with the exact value or an additional check is needed to detect errors that still fall inside.
 
 ---
 
@@ -312,16 +290,29 @@ Before calculating, predict the results from symmetry and a sketch, then carry o
 
 #### Solution
 
-1. **Prediction from Symmetry:**
+1. **Sketch and Prediction from Symmetry:**
+   ```text
+   y=x (signed regions)          y=|x| (positive regions)
+   y                             y
+   ↑                         2  ●╲                 ╱●
+   2 |                  ╱       |  ╲             ╱
+   0 ────────────────●────→ x   0 ────●─────────→ x
+   |              ╱              -2   0         2
+  -2 ●─────────╱
+      -2       0       2
+   ```
+   On the left, the line $y=x$ lies below the axis, while $y=|x|$ reflects that segment above the axis; on the right, the graphs coincide. Thus the signed triangular areas cancel for $x$, but add for $|x|$.
+
+2. **Prediction from Symmetry:**
    - $f(x) = x$ is an **odd function** ($f(-x) = -f(x)$). Its graph is symmetric with respect to the origin $(0, 0)$. Over the symmetric interval $[-2, 2]$, the negative signed area on $[-2, 0]$ cancels the positive signed area on $[0, 2]$. **Prediction: $0$**.
    - $g(x) = |x|$ is an **even function** ($g(-x) = g(x)$). Its graph is symmetric with respect to the $y$-axis, and $g(x) \ge 0$ everywhere. The area on $[-2, 0]$ equals the area on $[0, 2]$. Each side is a triangle of base $2$ and height $2$ (area $2$). **Prediction: $2 + 2 = 4$**.
 
-2. **Calculations:**
+3. **Calculations:**
    $$\int_{-2}^{2}x\,dx = \left[\frac{x^2}{2}\right]_{-2}^{2} = \frac{2^2}{2} - \frac{(-2)^2}{2} = 2 - 2 = 0.$$
    For $|x|$, split at $x = 0$:
    $$\int_{-2}^{2}|x|\,dx = \int_{-2}^0 (-x)\,dx + \int_0^2 x\,dx = \left[-\frac{x^2}{2}\right]_{-2}^0 + \left[\frac{x^2}{2}\right]_0^2 = \left(0 - \left(-\frac{4}{2}\right)\right) + \left(\frac{4}{2} - 0\right) = 2 + 2 = 4.$$
 
-3. **Explanation of the Difference:**
+4. **Explanation of the Difference:**
    The absolute value operator acts as a geometric reflector: it flips the negative left triangle from below the $x$-axis to above the $x$-axis. This turns destructive cancellation (where $-2$ canceled $+2$ to yield $0$) into constructive accumulation (where $+2$ adds to $+2$ to yield $4$).
 
 ---
@@ -363,11 +354,25 @@ and verify the result geometrically.
 
 #### Solution
 
-1. **Splitting the Integral:**
+1. **Sketch:**
+   The line segment runs from $(-1,0)$ to $(1,2)$, followed by a horizontal segment through $(3,2)$. The shaded-under-curve regions are represented by the triangle and rectangle.
+   ```text
+   y
+   ↑
+   2             ●──────────────────●
+   |            ╱│  rectangle       │
+   |           ╱ │                  │
+   |          ╱  │                  │
+   0 ────────●───┴──────────────────┴──→ x
+           (-1,0) (1,2)              (3,2)
+              triangle
+   ```
+
+2. **Splitting the Integral:**
    Because the analytical formula changes definition at $x = 1$, the integral must be split at $x = 1$:
    $$\int_{-1}^3 f(x)\,dx = \int_{-1}^1 (x + 1)\,dx + \int_1^3 2\,dx.$$
 
-2. **Calculations:**
+3. **Calculations:**
    - First piece:
      $$\int_{-1}^1 (x + 1)\,dx = \left[\frac{x^2}{2} + x\right]_{-1}^1 = \left(\frac{1}{2} + 1\right) - \left(\frac{(-1)^2}{2} - 1\right) = \frac{3}{2} - \left(-\frac{1}{2}\right) = \frac{3}{2} + \frac{1}{2} = 2.$$
    - Second piece:
@@ -375,7 +380,7 @@ and verify the result geometrically.
    - Total integral:
      $$\int_{-1}^3 f(x)\,dx = 2 + 4 = 6.$$
 
-3. **Geometric Verification:**
+4. **Geometric Verification:**
    - For $x \in [-1, 1]$, the function is a straight line rising from $(-1, 0)$ to $(1, 2)$. The region under the curve is a right triangle with base $b = 1 - (-1) = 2$ and height $h = 2$.
      $$\text{Area}_{\text{triangle}} = \frac{1}{2} b h = \frac{1}{2}(2)(2) = 2.$$
    - For $x \in [1, 3]$, the function is horizontal at height $y = 2$. The region is a rectangle with base $b = 3 - 1 = 2$ and height $h = 2$.
@@ -415,10 +420,3 @@ $$F(0)=3.$$
    $$1 + C = 3 \implies C = 2.$$
    The specific function is:
    $$F(x) = e^{x^2} + 2.$$
-
-4. **Verification:**
-   - **Check derivative:**
-     $$F'(x) = \frac{d}{dx}\left(e^{x^2} + 2\right) = e^{x^2}\cdot\frac{d}{dx}(x^2) + 0 = 2x e^{x^2} \quad (\text{matches } F'(x)).$$
-   - **Check initial condition:**
-     $$F(0) = e^{0^2} + 2 = 1 + 2 = 3 \quad (\text{matches } F(0) = 3).$$
-   The solution is verified.

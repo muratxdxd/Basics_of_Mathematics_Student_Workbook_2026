@@ -12,7 +12,7 @@ For the first equation, reduce it to canonical form, recognize the curve, give i
 For the second equation, do not begin by using a ready-made name for the surface. First describe the cross-sections $z=c$ and the cross-sections by the planes $x=0$ and $y=0$, paying attention to the different scales along the axes. Only then identify the surface and make a sketch.
 
 ## 2. Theoretical Background and Concepts
-> tests transfer of the two main mechanisms of the setâ€”moving to canonical form and recognizing an object through cross-sectionsâ€”without allowing the easiest example to be chosen.
+> tests transfer of the two main mechanisms of the set—moving to canonical form and recognizing an object through cross-sections—without allowing the easiest example to be chosen.
 
 This problem applies foundational mathematical principles:
 - Rigorous application of core definitions and operator properties.
@@ -39,15 +39,15 @@ This problem applies foundational mathematical principles:
 ```text
                          y
                          ^
-                         |                         x=1
-                         |                          :
-y=0  --------------------+--------------------------* (1,0)----> x
-                         |                    .-----:-----.
-                         |                .-'      :      '-.
-y=-2       (-2,-2) *--------------------------------C (1,-2)------------------------* (4,-2)
-                         |                '-.      :      .-'
-                         |                    '----:----'
-                         |                          * (1,-4)
+                         |                          x=1
+                         |                           :
+y=0  --------------------+---------------------------* (1,0)----> x
+                         |                     .-----:-----.
+                         |                 .-'       :       '-.
+y=-2       (-2,-2) *-----+---------------------------C (1,-2)------------------------* (4,-2)
+                         |                 '-.       :       .-'
+                         |                     '-----:-----'
+                         |                           * (1,-4)
 ```
 
 2. **Equation 2: $4x^2 + y^2 = z^2$:**

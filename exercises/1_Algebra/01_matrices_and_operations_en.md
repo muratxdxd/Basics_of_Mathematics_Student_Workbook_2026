@@ -45,9 +45,6 @@ $$A=\begin{pmatrix}2&-1&3\\0&4&5\end{pmatrix},\qquad B=\begin{pmatrix}1&0\\-2&3\
    - Second row of $A$: $r_2 = \begin{pmatrix}0 & 4 & 5\end{pmatrix} \in \mathbb{R}^{1\times 3}$ (or as a row vector $(0, 4, 5)$).
    - First column of $B$: $c_1 = \begin{pmatrix}1 \\ -2 \\ 4\end{pmatrix} \in \mathbb{R}^{3\times 1}$.
 
-**Verification:**
-Checking dimensions: row 2 of $A$ has 3 elements matching the 3 columns of $A$. Column 1 of $B$ has 3 elements matching the 3 rows of $B$. Indices correspond directly to the matrix definition.
-
 ---
 
 ### Exercise 2. Addition and Scalar Multiplication
@@ -73,9 +70,6 @@ Explain why matrix addition is possible only for matrices of the same size.
 
 4. **Why matrix addition requires the same size:**
    Matrix addition is defined element-wise: $(A+B)_{ij} = a_{ij} + b_{ij}$. If two matrices have different dimensions, there exist entries in one matrix that have no corresponding counterpart in the other, leaving the sum undefined.
-
-**Verification:**
-$(A+B) - A = \begin{pmatrix}5-1 & 0-2 \\ -1-(-1) & 8-3\end{pmatrix} = \begin{pmatrix}4 & -2 \\ 0 & 5\end{pmatrix} = B$, which confirms consistency.
 
 ---
 
@@ -122,12 +116,6 @@ compute $AB$ and $BA$. Is $AB=BA$? Use this example to explain what noncommutati
    $AB = \begin{pmatrix}8&2\\3&1\end{pmatrix} \neq BA = \begin{pmatrix}2&4\\3&7\end{pmatrix}$.
    Therefore, $AB \neq BA$. Noncommutativity means that the order of operations in matrix multiplication matters; changing the order of the factors generally yields an entirely different matrix (or may even make multiplication impossible due to mismatched dimensions).
 
-**Verification:**
-Determinants: $\det(A) = 1(1)-2(0) = 1$, $\det(B) = 2(1)-0(3) = 2$.
-$\det(AB) = 8(1)-2(3) = 2 = \det(A)\det(B)$.
-$\det(BA) = 2(7)-4(3) = 2 = \det(B)\det(A)$.
-Both determinants match $\det(A)\det(B)=2$, verifying algebraic correctness.
-
 ---
 
 ### Exercise 5. Matrix Times Vector
@@ -146,9 +134,6 @@ Compute $Ax$. Then express $Ax$ as a linear combination of the columns of $A$, w
    Let the columns of $A$ be $a_1 = \begin{pmatrix}2\\1\end{pmatrix}$ and $a_2 = \begin{pmatrix}-1\\3\end{pmatrix}$.
    $$x_1 a_1 + x_2 a_2 = 4\begin{pmatrix}2\\1\end{pmatrix} + 2\begin{pmatrix}-1\\3\end{pmatrix} = \begin{pmatrix}8\\4\end{pmatrix} + \begin{pmatrix}-2\\6\end{pmatrix} = \begin{pmatrix}8 - 2 \\ 4 + 6\end{pmatrix} = \begin{pmatrix}6 \\ 10\end{pmatrix}.$$
 
-**Verification:**
-Both methods yield identical results $\begin{pmatrix}6\\10\end{pmatrix}$, confirming that matrix-vector multiplication $Ax$ fundamentally represents a linear combination of the columns of $A$ weighted by the components of $x$.
-
 ---
 
 ### Exercise 6. Transpose
@@ -162,6 +147,7 @@ $$(AB)^T=B^TA^T.$$
 #### Solution
 
 1. **Transposes:**
+   Transposition turns each row into a column (and each column into a row):
    $$A^T = \begin{pmatrix}1&4\\2&5\\3&6\end{pmatrix}_{3\times 2}, \qquad B^T = \begin{pmatrix}1&2&-1\\0&1&3\end{pmatrix}_{2\times 3}.$$
 
 2. **Product $AB$:**
@@ -172,9 +158,9 @@ $$(AB)^T=B^TA^T.$$
 
 4. **Product $B^T A^T$:**
    $$B^T A^T = \begin{pmatrix}1&2&-1\\0&1&3\end{pmatrix}\begin{pmatrix}1&4\\2&5\\3&6\end{pmatrix} = \begin{pmatrix}1(1)+2(2)-1(3) & 1(4)+2(5)-1(6) \\ 0(1)+1(2)+3(3) & 0(4)+1(5)+3(6)\end{pmatrix} = \begin{pmatrix}2 & 8 \\ 11 & 23\end{pmatrix}.$$
-
-**Verification:**
-$(AB)^T = \begin{pmatrix}2&8\\11&23\end{pmatrix} = B^T A^T$. The property $(AB)^T = B^T A^T$ holds.
+   Transposing a product reverses the factor order. Entrywise,
+   $$(B^T A^T)_{ij}=\sum_k B_{ki}A_{jk}=(AB)_{ji}=((AB)^T)_{ij},$$
+   so the corresponding entries agree.
 
 ---
 
@@ -235,13 +221,6 @@ Write the matrix after each step. Then, for each of the three operations, state 
 3. **Step 3: Interchange $R_2 \leftrightarrow R_3$:**
    $$A_3 = \begin{pmatrix}1 & 2 & -1 \\ 0 & 3 & 2 \\ 0 & 0 & 3\end{pmatrix}.$$
    *Reverse operation:* Interchange $R_2 \leftrightarrow R_3$ (swapping two rows is its own inverse).
-
-**Verification:**
-Applying the reverse operations in reverse order to $A_3$:
-- Swap $R_2 \leftrightarrow R_3 \implies \begin{pmatrix}1&2&-1\\0&0&3\\0&3&2\end{pmatrix} = A_2$.
-- $R_3 \leftarrow R_3 - R_1 \implies \begin{pmatrix}1&2&-1\\0&0&3\\-1&1&3\end{pmatrix} = A_1$.
-- $R_2 \leftarrow R_2 + 2R_1 \implies \begin{pmatrix}1&2&-1\\2&4&1\\-1&1&3\end{pmatrix} = A$.
-The original matrix is fully restored.
 
 ---
 
@@ -328,11 +307,6 @@ Find the conditions on $a,b,c,d$ under which $AB=BA$. Describe the general form 
    Thus, the general form of all matrices commuting with $A$ is:
    $$B = \begin{pmatrix}a & b \\ 0 & a\end{pmatrix} = a\begin{pmatrix}1&0\\0&1\end{pmatrix} + b\begin{pmatrix}0&1\\0&0\end{pmatrix} = a I + b(A - I), \quad \text{for any } a,b \in \mathbb{R}.$$
 
-**Verification:**
-$$AB = \begin{pmatrix}1&1\\0&1\end{pmatrix}\begin{pmatrix}a&b\\0&a\end{pmatrix} = \begin{pmatrix}a & a+b \\ 0 & a\end{pmatrix},$$
-$$BA = \begin{pmatrix}a&b\\0&a\end{pmatrix}\begin{pmatrix}1&1\\0&1\end{pmatrix} = \begin{pmatrix}a & a+b \\ 0 & a\end{pmatrix}.$$
-Both products are identical, confirming the conditions.
-
 ---
 
 ### Exercise 12. Formula for a Matrix Power
@@ -376,10 +350,15 @@ and explain how this multiplication performs one recurrence step: it creates the
 #### Solution
 
 1. **Calculate Powers of $F$:**
-   $$F^2 = \begin{pmatrix}1&1\\1&0\end{pmatrix}\begin{pmatrix}1&1\\1&0\end{pmatrix} = \begin{pmatrix}2&1\\1&1\end{pmatrix}.$$
-   $$F^3 = F^2 F = \begin{pmatrix}2&1\\1&1\end{pmatrix}\begin{pmatrix}1&1\\1&0\end{pmatrix} = \begin{pmatrix}3&2\\2&1\end{pmatrix}.$$
-   $$F^4 = F^3 F = \begin{pmatrix}3&2\\2&1\end{pmatrix}\begin{pmatrix}1&1\\1&0\end{pmatrix} = \begin{pmatrix}5&3\\3&2\end{pmatrix}.$$
-   $$F^5 = F^4 F = \begin{pmatrix}5&3\\3&2\end{pmatrix}\begin{pmatrix}1&1\\1&0\end{pmatrix} = \begin{pmatrix}8&5\\5&3\end{pmatrix}.$$
+   For any $\begin{pmatrix}r&s\\u&v\end{pmatrix}$, multiplying by $F$ gives
+   $$\begin{pmatrix}r&s\\u&v\end{pmatrix}F
+   =\begin{pmatrix}r(1)+s(1)&r(1)+s(0)\\u(1)+v(1)&u(1)+v(0)\end{pmatrix}
+   =\begin{pmatrix}r+s&r\\u+v&u\end{pmatrix}.$$
+   Applying this row-by-column rule successively:
+   $$F^2 = \begin{pmatrix}1+1&1\\1+0&1\end{pmatrix} = \begin{pmatrix}2&1\\1&1\end{pmatrix}.$$
+   $$F^3 = F^2F = \begin{pmatrix}2+1&2\\1+1&1\end{pmatrix} = \begin{pmatrix}3&2\\2&1\end{pmatrix}.$$
+   $$F^4 = F^3F = \begin{pmatrix}3+2&3\\2+1&2\end{pmatrix} = \begin{pmatrix}5&3\\3&2\end{pmatrix}.$$
+   $$F^5 = F^4F = \begin{pmatrix}5+3&5\\3+2&3\end{pmatrix} = \begin{pmatrix}8&5\\5&3\end{pmatrix}.$$
 
 2. **Relationship with Fibonacci Sequence:**
    Let $f_0=0, f_1=1, f_2=1, f_3=2, f_4=3, f_5=5, f_6=8, \ldots$ where $f_{n+1} = f_n + f_{n-1}$.

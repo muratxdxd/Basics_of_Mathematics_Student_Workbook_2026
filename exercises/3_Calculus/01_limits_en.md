@@ -49,7 +49,7 @@ Compare the two cases and formulate a general observation about the degrees of t
    Let $p = \deg(P)$ and $q = \deg(Q)$:
    - If $p < q$ (denominator grows faster), the limit is always **$0$**.
    - If $p = q$ (numerator and denominator grow at the same rate), the limit is the finite non-zero ratio of leading coefficients $\frac{a_p}{b_q}$.
-   - If $p > q$ (numerator grows faster), the sequence diverges to **$\pm\infty$** (or does not exist if sign oscillates).
+   - If $p > q$ (numerator grows faster), the limit is **$+\infty$** when $\frac{a_p}{b_q}>0$ and **$-\infty$** when $\frac{a_p}{b_q}<0$. Since $n\to+\infty$ and the leading coefficients are fixed, the ratio has an eventually constant sign; it does not oscillate.
 
 ---
 
@@ -217,7 +217,31 @@ as $x\to2$. Does the two-sided limit exist? Interpret the result on a sketch of 
 
 3. **Geometric Interpretation and Asymptote:**
    The line $x = 2$ is a **vertical asymptote**.
-   On a graph, as the curve approaches $x = 2$ from the left, it plunges steeply downwards toward $-\infty$. As it approaches from the right, it shoots steeply upwards toward $+\infty$, forming the characteristic opposing branches of a hyperbola.
+   - As $x \to 2^-$, the curve stays below the $x$-axis and plunges vertically downward toward $-\infty$ directly along the left side of the asymptote $x = 2$. Far to the left ($x \to -\infty$), it approaches $y = 0$ from below.
+   - As $x \to 2^+$, the curve stays above the $x$-axis and shoots vertically upward toward $+\infty$ directly along the right side of $x = 2$. Far to the right ($x \to +\infty$), it approaches $y = 0$ from above.
+
+   ```text
+   y
+   ^                                  : x=2
+   |                                  :  |\
+   |                                  :  | \
+   |                                  :  |  \____ approaches 0+
+   0 ---------------------------------:--|-----------------------> x
+   |            \                     :  |
+   |              \                   :  |
+   |                \                 :  |
+   |                  \               :  |
+   |                    \             :  |
+   |                      \           :  |
+   |                        \         :  |
+   |                          \       :  |
+   |                            \     :  |
+   |                              \   :  |
+   |                                \ :  |
+   |                                 v:  |
+   |              approaches 0-     -infinity
+   ```
+   The horizontal axis is $y=0$: both branches approach it far from $x=2$ (from below on the left and above on the right). The dashed vertical guide marks the asymptote.
 
 ---
 
@@ -372,6 +396,18 @@ Compare the observation with the analytical result and explain why a finite numb
    - $n = 10\,000$: $a_{10000} \approx 1.99935$
    *Observation:* As $n$ grows, $a_n$ monotonically increases toward $2$.
 
+   ```text
+   a_n
+    ↑
+   2 ┄ ┄ ┄ ┄ ┄ ┄ ┄ ┄ ┄ ┄ ┄ ┄ ┄ ┄ ┄  limit level
+    │                    • • • •
+    │           • • •
+    │       •
+    │   •
+    └──────────────────────────────→ n
+   ```
+   The dots represent discrete sequence values, not a continuous curve; they get closer to $y=2$.
+
 2. **Chosen Function: $f(x) = \frac{x^2-4x+3}{x-3}$ as $x \to 3$ (from Exercise 7):**
    - **Approaching from the left ($x \to 3^-$):**
      - $x = 2.9 \implies f(2.9) = 2.9 - 1 = 1.9$
@@ -383,6 +419,22 @@ Compare the observation with the analytical result and explain why a finite numb
      - $x = 3.001 \implies f(3.001) = 2.001$
    *Observation:* From both sides, the values symmetrically converge to $2.0$.
 
+   ```text
+    y
+    ^                         /
+    |                       /
+    |                     /   line continues beyond (3,2)
+    |                 o (3, 2) [hole / excluded point]
+    |               /
+    |             /       y = x - 1, defined for all x != 3
+    |           /
+    +---------/------------------------> x
+    |       /
+   ```
+   The open circle marks the missing point: the function is identical to the line $y = x - 1$ on both sides of $x=3$, approaching $(3, 2)$ from the left and right and continuing smoothly beyond it.
+
+   **Comparison with Exercises 1 and 7:** As in Exercise 1, the sequence's limit is found by normalizing numerator and denominator by the highest power, $n^2$, leaving the leading-coefficient ratio $4/2=2$. As in Exercise 7, factor the function's numerator as $(x-1)(x-3)$ and cancel $x-3$ for $x\ne3$, giving $f(x)=x-1$ near (but not at) $3$. This cancellation explains the line and its hole; the function's limit is also $2$.
+
 3. **Observation Versus Mathematical Proof:**
    - **Why empirical data is not a proof:** Calculating a table of values or observing a plot tests only a tiny finite sample of points. It cannot reveal if a function has high-frequency microscopic oscillations near the limit point (such as $\sin(1/x)$), nor can it detect if a sequence alters its behavior for numbers larger than tested (e.g., $n > 10^{100}$). Numerical evaluations are also subject to machine floating-point rounding errors.
-   - **What constitutes a proof:** A mathematical proof provides a universal deduction valid across all infinitely many numbers in the domain—demonstrating rigorously via algebraic identities, inequalities, and the formal $(\varepsilon, \delta)$ or $(\varepsilon, N)$ definitions that the distance between the expression and the limit can be made arbitrarily small for *all* points sufficiently close to the limit.
+   - **What constitutes a proof:** A mathematical proof provides a universal deduction valid across all infinitely many numbers in the domainâ€”demonstrating rigorously via algebraic identities, inequalities, and the formal $(\varepsilon, \delta)$ or $(\varepsilon, N)$ definitions that the distance between the expression and the limit can be made arbitrarily small for *all* points sufficiently close to the limit.

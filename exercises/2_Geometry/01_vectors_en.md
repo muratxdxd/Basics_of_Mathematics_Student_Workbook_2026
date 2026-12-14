@@ -22,13 +22,6 @@ Then verify that $(u+v)-v=u$, and explain geometrically what adding two vectors 
    $$u-v = (2 - (-1), -1 - 4, 3 - 2) = (3, -5, 1).$$
    $$3u - 2v = 3(2, -1, 3) - 2(-1, 4, 2) = (6, -3, 9) - (-2, 8, 4) = (6 - (-2), -3 - 8, 9 - 4) = (8, -11, 5).$$
 
-2. **Verification of $(u+v)-v = u$:**
-   $$(u+v)-v = (1, 3, 5) - (-1, 4, 2) = (1 - (-1), 3 - 4, 5 - 2) = (2, -1, 3) = u.$$
-   The identity holds.
-
-3. **Geometric Meaning of Addition:**
-   Geometrically, adding vectors corresponds to the triangle rule or parallelogram rule: place the initial point (tail) of $v$ at the terminal point (tip) of $u$. The sum $u+v$ is the vector running from the tail of $u$ directly to the tip of $v$, representing the combined resultant displacement.
-
 ---
 
 ### Exercise 2. Distance as the Length of a Vector
@@ -98,10 +91,6 @@ For $u=(1,2,-1)$ and $v=(2,-1,3)$ compute $u\cdot v$ and determine whether the v
    $$1(2) + 2(-1) + (-1)(a) = 0 \implies 2 - 2 - a = 0 \implies -a = 0 \implies a = 0.$$
    So $w = (2, -1, 0)$.
 
-3. **Verification:**
-   $$u \cdot w = 1(2) + 2(-1) + (-1)(0) = 2 - 2 + 0 = 0.$$
-   The vectors $u$ and $w$ are strictly perpendicular.
-
 ---
 
 ### Exercise 5. Angle Between Vectors
@@ -117,7 +106,7 @@ Given $u=(1,1,0)$ and $v=(1,0,1)$:
 
 1. **Predict Type of Angle from Sign of $u \cdot v$:**
    $$u \cdot v = 1(1) + 1(0) + 0(1) = 1.$$
-   Since $u \cdot v > 0$, $\cos\theta = \frac{u \cdot v}{\|u\|\|v\|} > 0$. Therefore, the angle $\theta$ must be **acute** ($0^\circ \le \theta < 90^\circ$).
+   Since $u \cdot v > 0$, $\cos\theta = \frac{u \cdot v}{\|u\|\|v\|} > 0$, which implies $0^\circ \le \theta < 90^\circ$. The strict acute-angle range is $0^\circ<\theta<90^\circ$; here $u$ and $v$ are not parallel, so $\theta\ne0^\circ$ and the angle is strictly acute.
 
 2. **Compute the Exact Angle:**
    $$\|u\| = \sqrt{1^2 + 1^2 + 0^2} = \sqrt{2}, \qquad \|v\| = \sqrt{1^2 + 0^2 + 1^2} = \sqrt{2}.$$
@@ -268,15 +257,6 @@ Explain why these are two independent checks of correctness.
 
 2. **Perpendicular Component $u_\perp$:**
    $$u_\perp = u - u_\parallel = (3, 4) - \left(\frac{11}{5}, \frac{22}{5}\right) = \left(\frac{15-11}{5}, \frac{20-22}{5}\right) = \left(\frac{4}{5}, -\frac{2}{5}\right) = (0.8, -0.4).$$
-
-3. **Verification Checks:**
-   - **Check 1 (Sum consistency):**
-     $$u_\parallel + u_\perp = (2.2, 4.4) + (0.8, -0.4) = (3.0, 4.0) = u.$$
-   - **Check 2 (Orthogonality):**
-     $$u_\perp \cdot v = \frac{4}{5}(1) + \left(-\frac{2}{5}\right)(2) = \frac{4}{5} - \frac{4}{5} = 0.$$
-
-4. **Why These Are Two Independent Checks:**
-   Check 1 verifies that the decomposition is complete and preserves the entire vector $u$ without any loss of magnitude or component. Check 2 verifies that $u_\perp$ is genuinely orthogonal to the subspace spanned by $v$. One could easily pick an incorrect vector that adds up to $u$ but fails orthogonality, or a vector that is orthogonal to $v$ but does not sum to $u$. Satisfying both proves uniqueness and correctness.
 
 ---
 

@@ -31,10 +31,6 @@ Find the equation of the line through $A=(1,2)$ and $B=(4,-1)$ in parametric and
    - Normal vector: $n = (1, 1)$ (read directly from the coefficients of $Ax + By + C = 0$).
    - Check orthogonality: $n \cdot v = 1(1) + 1(-1) = 0$.
 
-5. **Verification:**
-   - For $A(1, 2)$: $1 + 2 - 3 = 0$ (holds).
-   - For $B(4, -1)$: $4 + (-1) - 3 = 0$ (holds).
-
 ---
 
 ### Exercise 2. A Line in Space
@@ -99,15 +95,11 @@ First construct two vectors lying in the plane, and then use the cross product. 
 
 2. **Normal Vector via Cross Product:**
    $$n = u \times v = \det\begin{pmatrix}i & j & k \\ -1 & 1 & 0 \\ -1 & 0 & 1\end{pmatrix} = i(1\cdot 1 - 0) - j(-1\cdot 1 - 0) + k(0 - (-1)(1)) = (1, 1, 1).$$
+   The vectors $u$ and $v$ are independent directions in the plane. Their cross product is perpendicular to both, so $n$ is a normal vector to the plane.
 
 3. **Plane Equation:**
-   Using point $A(1, 0, 0)$:
+   Let $X=(x,y,z)$ be any point in the plane. Its displacement $X-A$ lies in the plane, so it is perpendicular to the normal $n$; hence $n\cdot(X-A)=0$. Using $A=(1,0,0)$ and $n=(1,1,1)$:
    $$1(x - 1) + 1(y - 0) + 1(z - 0) = 0 \implies x + y + z - 1 = 0 \iff x + y + z = 1.$$
-
-4. **Verification on All Three Points:**
-   - Point $A(1, 0, 0)$: $1 + 0 + 0 = 1$ (holds).
-   - Point $B(0, 1, 0)$: $0 + 1 + 0 = 1$ (holds).
-   - Point $C(0, 0, 1)$: $0 + 0 + 1 = 1$ (holds).
 
 ---
 
@@ -157,14 +149,14 @@ First use the normal vectors to decide whether the planes are parallel. If not, 
    The components of $n_1$ and $n_2$ are not proportional ($\frac{1}{1} \neq \frac{1}{-1}$), so $n_1 \neq c n_2$. The planes are **not parallel**.
 
 3. **Compute Angle Between Planes:**
-   The acute angle $\theta$ between two planes is the angle between their normal lines:
+   The smaller angle $\theta$ between two planes is the angle between their normal lines; it can be $90^\circ$. A normal line has no preferred direction: reversing one normal may replace the angle between chosen vectors by its supplement. The absolute value in the formula therefore selects the smaller angle:
    $$\cos\theta = \frac{|n_1 \cdot n_2|}{\|n_1\| \|n_2\|}.$$
    $$n_1 \cdot n_2 = 1(1) + 1(-1) + 1(0) = 1 - 1 + 0 = 0.$$
    $$\cos\theta = 0 \implies \theta = 90^\circ = \frac{\pi}{2}\text{ rad}.$$
    The two planes are **perpendicular**.
 
 4. **Why Normal Vectors Suffice:**
-   Every plane is rigidly determined in orientation by its normal line. Rotating or tilting a plane by an angle $\theta$ rotates its normal vector by the exact same angle $\theta$. Thus, the dihedral angle between two planes is identical to the angle between their respective normal vectors.
+   Every plane is rigidly determined in orientation by its normal line. Rotating or tilting a plane by an angle $\theta$ rotates its normal line by the exact same angle $\theta$. Thus, the smaller dihedral angle between two planes is identical to the smaller angle between their normal lines.
 
 ---
 
@@ -206,6 +198,7 @@ with the plane $x+y+z=4$. Check the result by substituting it into both descript
 
 1. **Substitute Parametric Coordinates into Plane Equation:**
    $$x = 1 + t, \qquad y = 2t, \qquad z = 2 - t.$$
+   Each value of $t$ gives a point on the line with these coordinates. Substituting them into the plane equation selects the value of $t$ for which that line point also belongs to the plane:
    $$(1 + t) + (2t) + (2 - t) = 4.$$
    $$3 + 2t = 4 \implies 2t = 1 \implies t = \frac{1}{2} = 0.5.$$
 
@@ -214,10 +207,6 @@ with the plane $x+y+z=4$. Check the result by substituting it into both descript
    $$y = 2(0.5) = 1,$$
    $$z = 2 - 0.5 = 1.5 = \frac{3}{2}.$$
    Intersection point: $P = \left(\frac{3}{2}, 1, \frac{3}{2}\right) = (1.5, 1, 1.5)$.
-
-3. **Verification:**
-   - **On the line:** For $t = 0.5$, $(1, 0, 2) + 0.5(1, 2, -1) = (1.5, 1, 1.5)$ (matches).
-   - **In the plane:** $1.5 + 1 + 1.5 = 4$ (holds).
 
 ---
 
@@ -288,20 +277,15 @@ and the point $P=(0,2,1)$. Check that both the entire line and the point lie in 
    - Base point of the line: $Q = (1, 0, 2)$.
    - Vector from $Q$ to $P(0, 2, 1)$:
      $$v_2 = P - Q = (0 - 1, 2 - 0, 1 - 2) = (-1, 2, -1).$$
+   The vectors $v_1$ and $v_2$ are independent directions in the plane: $v_1$ follows the line and $v_2$ joins a point on it to $P$. Thus their cross product is perpendicular to the plane.
 
 2. **Normal Vector via Cross Product:**
    $$n = v_1 \times v_2 = \det\begin{pmatrix}i & j & k \\ 1 & 1 & -1 \\ -1 & 2 & -1\end{pmatrix} = i(1(-1) - (-1)(2)) - j(1(-1) - (-1)(-1)) + k(1(2) - 1(-1))$$
    $$= i(-1 + 2) - j(-1 - 1) + k(2 + 1) = 1i + 2j + 3k = (1, 2, 3).$$
 
 3. **Plane Equation:**
-   Using point $Q(1, 0, 2)$:
+   For any point $X=(x,y,z)$ in the plane, the displacement $X-Q$ lies in the plane and is perpendicular to its normal. Therefore $n\cdot(X-Q)=0$. Using $Q=(1,0,2)$ and $n=(1,2,3)$:
    $$1(x - 1) + 2(y - 0) + 3(z - 2) = 0 \implies x - 1 + 2y + 3z - 6 = 0 \implies x + 2y + 3z - 7 = 0.$$
-
-4. **Verification:**
-   - **Point $P(0, 2, 1)$:** $0 + 2(2) + 3(1) - 7 = 4 + 3 - 7 = 0$ (holds).
-   - **Entire line:** Substitute $(1 + t, t, 2 - t)$:
-     $$(1 + t) + 2(t) + 3(2 - t) - 7 = 1 + t + 2t + 6 - 3t - 7 = 0 \quad \text{for all } t \in \mathbb{R}.$$
-   Both the line and the point lie on the plane.
 
 ---
 

@@ -35,19 +35,20 @@ This problem applies foundational mathematical principles:
 5. **Sketch:**
    Both branches are strictly decreasing. The y-axis passes through $(0,-1/2)$, to the left of the vertical asymptote $x=2$. The left branch passes through $(-1,0)$ and $(0,-1/2)$ before tending to $-\infty$; the right branch remains above $y=1$ and decreases from $+\infty$ toward that horizontal asymptote.
    ```text
-   y
-   ^                                  : x=2
-   |                                  :  |\
-   | y=1 - - - - - - - - - - - - - - : -|--\____ approaches 1+
-   |   .......\                       :  |
-   |           `-.                    :  |
-   0 -------------*-------+-----------:--|---------------------> x
-                (-1,0)     |           :  |
-   |                      * (0,-1/2)  :  |
-   |                         `-.       :  |
-   |                            `-.    :  |
-   |                               `-v :  |
-   |                          tends to -infinity
+                          y
+                          ^              : x=2
+                          |              :  \  right branch (strictly above y=1)
+                          |              :   `-.____ approaches y=1+
+   y=1  - - - - - - - - - |- - - - - - - : - - - - - - - - - - - -
+             `-.          |              :
+                `-.       |              :
+   0 --------------*------+--------------:-------------------------> x
+                 (-1,0)   |              :
+                          * (0,-1/2)     :
+                          |  `-.         :
+                          |     `-.      :
+                          |        `-v   :
+                          |     tends to -infinity
    ```
    As $x\to2^-$ the left branch falls to $-\infty$; as $x\to2^+$ the right branch descends from $+\infty$ toward the horizontal asymptote.
 

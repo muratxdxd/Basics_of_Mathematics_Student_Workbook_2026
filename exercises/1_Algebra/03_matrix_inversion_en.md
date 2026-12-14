@@ -48,10 +48,6 @@ using the formula for a $2\times2$ matrix. At the end, check the result by compu
 3. **Compute $A^{-1}$:**
    $$A^{-1} = \frac{1}{2} \begin{pmatrix}4 & -2 \\ -5 & 3\end{pmatrix} = \begin{pmatrix}2 & -1 \\ -\frac{5}{2} & \frac{3}{2}\end{pmatrix}.$$
 
-4. **Verification via $AA^{-1}$:**
-   $$A A^{-1} = \begin{pmatrix}3&2\\5&4\end{pmatrix} \begin{pmatrix}2&-1\\-\frac{5}{2}&\frac{3}{2}\end{pmatrix} = \begin{pmatrix}3(2) + 2\left(-\frac{5}{2}\right) & 3(-1) + 2\left(\frac{3}{2}\right) \\ 5(2) + 4\left(-\frac{5}{2}\right) & 5(-1) + 4\left(\frac{3}{2}\right)\end{pmatrix} = \begin{pmatrix}6 - 5 & -3 + 3 \\ 10 - 10 & -5 + 6\end{pmatrix} = \begin{pmatrix}1&0\\0&1\end{pmatrix} = I.$$
-   The inverse is verified.
-
 ---
 
 ### Exercise 3. When Does the Inverse Not Exist?
@@ -118,6 +114,7 @@ Check the result by multiplication.
 
 1. **Set up the Augmented Matrix:**
    $$[A \mid I] = \left[\begin{array}{ccc|ccc} 1&1&0 & 1&0&0 \\ 0&1&1 & 0&1&0 \\ 1&0&1 & 0&0&1 \end{array}\right].$$
+   Each elementary row operation is left multiplication by an elementary matrix, so applying the same operation to both blocks is precisely multiplying both $A$ and $I$ on the left. If the product of these elementary matrices is $E$, the final left block is $EA=I$, hence $E=A^{-1}$. The right block is $EI=A^{-1}$, which is why the row operations produce the inverse.
 
 2. **Forward Elimination:**
    - $R_3 \leftarrow R_3 - R_1$:
@@ -136,9 +133,6 @@ Check the result by multiplication.
 4. **Result:**
    $$A^{-1} = \frac{1}{2} \begin{pmatrix}1 & -1 & 1 \\ 1 & 1 & -1 \\ -1 & 1 & 1\end{pmatrix}.$$
 
-5. **Verification via $AA^{-1}$:**
-   $$AA^{-1} = \begin{pmatrix}1&1&0\\0&1&1\\1&0&1\end{pmatrix} \cdot \frac{1}{2}\begin{pmatrix}1&-1&1\\1&1&-1\\-1&1&1\end{pmatrix} = \frac{1}{2}\begin{pmatrix}1+1+0 & -1+1+0 & 1-1+0 \\ 0+1-1 & 0+1+1 & 0-1+1 \\ 1+0-1 & -1+0+1 & 1+0+1\end{pmatrix} = \frac{1}{2}\begin{pmatrix}2&0&0\\0&2&0\\0&0&2\end{pmatrix} = I.$$
-
 ---
 
 ### Exercise 6. Solving a System Using the Inverse
@@ -154,14 +148,15 @@ using $x=A^{-1}b$. Then substitute the resulting vector back into the equation a
 
 1. **Find $A^{-1}$:**
    $$\det A = 2(3) - 1(1) = 6 - 1 = 5 \neq 0.$$
+   For a $2\times2$ matrix $\begin{pmatrix}a&b\\c&d\end{pmatrix}$ with $ad-bc\ne0$,
+   $$\begin{pmatrix}a&b\\c&d\end{pmatrix}^{-1}
+   =\frac{1}{ad-bc}\begin{pmatrix}d&-b\\-c&a\end{pmatrix}.$$
+   Applying this formula gives
    $$A^{-1} = \frac{1}{5} \begin{pmatrix}3 & -1 \\ -1 & 2\end{pmatrix}.$$
+   Multiplying $Ax=b$ on the left by $A^{-1}$ gives $A^{-1}(Ax)=(A^{-1}A)x=Ix=x=A^{-1}b$, which justifies solving this way.
 
 2. **Compute $x = A^{-1} b$:**
    $$x = \frac{1}{5}\begin{pmatrix}3 & -1 \\ -1 & 2\end{pmatrix}\begin{pmatrix}5 \\ 7\end{pmatrix} = \frac{1}{5}\begin{pmatrix}3(5) + (-1)(7) \\ -1(5) + 2(7)\end{pmatrix} = \frac{1}{5}\begin{pmatrix}15 - 7 \\ -5 + 14\end{pmatrix} = \frac{1}{5}\begin{pmatrix}8 \\ 9\end{pmatrix} = \begin{pmatrix}1.6 \\ 1.8\end{pmatrix}.$$
-
-3. **Verification by Back Substitution ($Ax = b$):**
-   $$Ax = \begin{pmatrix}2&1\\1&3\end{pmatrix}\begin{pmatrix}1.6\\1.8\end{pmatrix} = \begin{pmatrix}2(1.6) + 1(1.8) \\ 1(1.6) + 3(1.8)\end{pmatrix} = \begin{pmatrix}3.2 + 1.8 \\ 1.6 + 5.4\end{pmatrix} = \begin{pmatrix}5 \\ 7\end{pmatrix} = b.$$
-   The solution is confirmed.
 
 ---
 
@@ -175,12 +170,20 @@ compute $(AB)^{-1}$ and $B^{-1}A^{-1}$. Check that the results are the same and 
 #### Solution
 
 1. **Compute $(AB)^{-1}$:**
-   $$AB = \begin{pmatrix}1&1\\0&1\end{pmatrix}\begin{pmatrix}2&0\\0&3\end{pmatrix} = \begin{pmatrix}2 & 3 \\ 0 & 3\end{pmatrix}.$$
+   $$AB = \begin{pmatrix}1&1\\0&1\end{pmatrix}\begin{pmatrix}2&0\\0&3\end{pmatrix}
+   = \begin{pmatrix}1(2)+1(0)&1(0)+1(3)\\0(2)+1(0)&0(0)+1(3)\end{pmatrix}
+   = \begin{pmatrix}2 & 3 \\ 0 & 3\end{pmatrix}.$$
    $$\det(AB) = 2(3) - 3(0) = 6.$$
    $$(AB)^{-1} = \frac{1}{6}\begin{pmatrix}3 & -3 \\ 0 & 2\end{pmatrix} = \begin{pmatrix}\frac{1}{2} & -\frac{1}{2} \\ 0 & \frac{1}{3}\end{pmatrix}.$$
 
 2. **Compute $B^{-1}A^{-1}$:**
-   $$A^{-1} = \begin{pmatrix}1 & -1 \\ 0 & 1\end{pmatrix}, \qquad B^{-1} = \begin{pmatrix}\frac{1}{2} & 0 \\ 0 & \frac{1}{3}\end{pmatrix}.$$
+   By the $2\times2$ inverse formula
+   $\begin{pmatrix}a&b\\c&d\end{pmatrix}^{-1}
+   =\frac{1}{ad-bc}\begin{pmatrix}d&-b\\-c&a\end{pmatrix}$ for nonzero determinant:
+   $$A^{-1}=\frac{1}{1(1)-1(0)}\begin{pmatrix}1&-1\\0&1\end{pmatrix}
+   =\begin{pmatrix}1 & -1 \\ 0 & 1\end{pmatrix}, \qquad
+   B^{-1}=\frac{1}{2(3)-0(0)}\begin{pmatrix}3&0\\0&2\end{pmatrix}
+   =\begin{pmatrix}\frac{1}{2} & 0 \\ 0 & \frac{1}{3}\end{pmatrix}.$$
    $$B^{-1}A^{-1} = \begin{pmatrix}\frac{1}{2} & 0 \\ 0 & \frac{1}{3}\end{pmatrix}\begin{pmatrix}1 & -1 \\ 0 & 1\end{pmatrix} = \begin{pmatrix}\frac{1}{2}(1) + 0 & \frac{1}{2}(-1) + 0 \\ 0 + \frac{1}{3}(0) & 0 + \frac{1}{3}(1)\end{pmatrix} = \begin{pmatrix}\frac{1}{2} & -\frac{1}{2} \\ 0 & \frac{1}{3}\end{pmatrix}.$$
 
 3. **Comparison and Meaning of Reversed Order:**
@@ -230,14 +233,15 @@ Solve the equation $AX=B$ for $X$. Before calculating, decide on which side of t
    $$A^{-1}(AX) = A^{-1}B \implies (A^{-1}A)X = A^{-1}B \implies IX = A^{-1}B \implies X = A^{-1}B.$$
 
 2. **Find $A^{-1}$:**
-   $$\det A = 1(1) - 2(0) = 1 \implies A^{-1} = \begin{pmatrix}1 & -2 \\ 0 & 1\end{pmatrix}.$$
+   For a $2\times2$ matrix $\begin{pmatrix}a&b\\c&d\end{pmatrix}$ with $ad-bc\ne0$,
+   $$\begin{pmatrix}a&b\\c&d\end{pmatrix}^{-1}
+   =\frac{1}{ad-bc}\begin{pmatrix}d&-b\\-c&a\end{pmatrix}.$$
+   Here $a=1,b=2,c=0,d=1$, so $\det A=1(1)-2(0)=1$ and
+   $$A^{-1}=\frac{1}{1}\begin{pmatrix}1&-2\\0&1\end{pmatrix}
+   =\begin{pmatrix}1 & -2 \\ 0 & 1\end{pmatrix}.$$
 
 3. **Compute $X = A^{-1}B$:**
    $$X = \begin{pmatrix}1 & -2 \\ 0 & 1\end{pmatrix}\begin{pmatrix}3 & 1 \\ 2 & 4\end{pmatrix} = \begin{pmatrix}1(3) + (-2)(2) & 1(1) + (-2)(4) \\ 0(3) + 1(2) & 0(1) + 1(4)\end{pmatrix} = \begin{pmatrix}3 - 4 & 1 - 8 \\ 2 & 4\end{pmatrix} = \begin{pmatrix}-1 & -7 \\ 2 & 4\end{pmatrix}.$$
-
-4. **Verification via $AX$:**
-   $$AX = \begin{pmatrix}1&2\\0&1\end{pmatrix}\begin{pmatrix}-1&-7\\2&4\end{pmatrix} = \begin{pmatrix}1(-1)+2(2) & 1(-7)+2(4) \\ 0(-1)+1(2) & 0(-7)+1(4)\end{pmatrix} = \begin{pmatrix}-1+4 & -7+8 \\ 2 & 4\end{pmatrix} = \begin{pmatrix}3 & 1 \\ 2 & 4\end{pmatrix} = B.$$
-   Verified.
 
 ---
 
@@ -258,9 +262,6 @@ Without using Gauss–Jordan elimination, decide which matrix is invertible. For
 2. **Inverse of $D$:**
    The inverse of an invertible diagonal matrix has entries equal to the reciprocals of the diagonal elements:
    $$D^{-1} = \begin{pmatrix}\frac{1}{2} & 0 & 0 \\ 0 & -\frac{1}{3} & 0 \\ 0 & 0 & \frac{1}{5}\end{pmatrix}.$$
-
-3. **Verification by Multiplication:**
-   $$D D^{-1} = \begin{pmatrix}2&0&0\\0&-3&0\\0&0&5\end{pmatrix}\begin{pmatrix}\frac{1}{2}&0&0\\0&-\frac{1}{3}&0\\0&0&\frac{1}{5}\end{pmatrix} = \begin{pmatrix}2\cdot\frac{1}{2} & 0 & 0 \\ 0 & (-3)\cdot\left(-\frac{1}{3}\right) & 0 \\ 0 & 0 & 5\cdot\frac{1}{5}\end{pmatrix} = \begin{pmatrix}1&0&0\\0&1&0\\0&0&1\end{pmatrix} = I.$$
 
 ---
 
@@ -329,17 +330,29 @@ Compare the results. Additionally compute $H^{-1}S^{-1}$ and verify that the inc
 #### Solution
 
 1. **Method 1: Compute $T$ then $T^{-1}$:**
-   $$T = HS = \begin{pmatrix}1&1\\0&1\end{pmatrix}\begin{pmatrix}2&0\\0&1\end{pmatrix} = \begin{pmatrix}2 & 1 \\ 0 & 1\end{pmatrix}.$$
+   $$T = HS = \begin{pmatrix}1&1\\0&1\end{pmatrix}\begin{pmatrix}2&0\\0&1\end{pmatrix}
+   = \begin{pmatrix}1(2)+1(0)&1(0)+1(1)\\0(2)+0(0)&0(0)+1(1)\end{pmatrix}
+   = \begin{pmatrix}2 & 1 \\ 0 & 1\end{pmatrix}.$$
    $$\det T = 2(1) - 1(0) = 2.$$
+   Using the $2\times2$ inverse formula for nonzero determinant,
+   $\begin{pmatrix}a&b\\c&d\end{pmatrix}^{-1}
+   =\frac{1}{ad-bc}\begin{pmatrix}d&-b\\-c&a\end{pmatrix}$:
    $$T^{-1} = \frac{1}{2}\begin{pmatrix}1 & -1 \\ 0 & 2\end{pmatrix} = \begin{pmatrix}\frac{1}{2} & -\frac{1}{2} \\ 0 & 1\end{pmatrix}.$$
 
 2. **Method 2: Use $(HS)^{-1} = S^{-1}H^{-1}$:**
    $$S^{-1} = \begin{pmatrix}\frac{1}{2} & 0 \\ 0 & 1\end{pmatrix}, \qquad H^{-1} = \begin{pmatrix}1 & -1 \\ 0 & 1\end{pmatrix}.$$
-   $$S^{-1}H^{-1} = \begin{pmatrix}\frac{1}{2} & 0 \\ 0 & 1\end{pmatrix}\begin{pmatrix}1 & -1 \\ 0 & 1\end{pmatrix} = \begin{pmatrix}\frac{1}{2} & -\frac{1}{2} \\ 0 & 1\end{pmatrix}.$$
+   The inverse-of-a-product rule $(XY)^{-1}=Y^{-1}X^{-1}$ follows because
+   $(Y^{-1}X^{-1})(XY)=Y^{-1}(X^{-1}X)Y=I$ and $(XY)(Y^{-1}X^{-1})=I$.
+   Thus $(HS)^{-1}=S^{-1}H^{-1}$, and
+   $$S^{-1}H^{-1} = \begin{pmatrix}\frac{1}{2} & 0 \\ 0 & 1\end{pmatrix}\begin{pmatrix}1 & -1 \\ 0 & 1\end{pmatrix}
+   = \begin{pmatrix}\frac12(1)+0(0)&\frac12(-1)+0(1)\\0(1)+1(0)&0(-1)+1(1)\end{pmatrix}
+   = \begin{pmatrix}\frac{1}{2} & -\frac{1}{2} \\ 0 & 1\end{pmatrix}.$$
    Both methods produce the exact same matrix.
 
 3. **Compute Incorrect Order $H^{-1}S^{-1}$:**
-   $$H^{-1}S^{-1} = \begin{pmatrix}1 & -1 \\ 0 & 1\end{pmatrix}\begin{pmatrix}\frac{1}{2} & 0 \\ 0 & 1\end{pmatrix} = \begin{pmatrix}\frac{1}{2} & -1 \\ 0 & 1\end{pmatrix} \neq T^{-1}.$$
+   $$H^{-1}S^{-1} = \begin{pmatrix}1 & -1 \\ 0 & 1\end{pmatrix}\begin{pmatrix}\frac{1}{2} & 0 \\ 0 & 1\end{pmatrix}
+   = \begin{pmatrix}1(\frac12)+(-1)(0)&1(0)+(-1)(1)\\0(\frac12)+1(0)&0(0)+1(1)\end{pmatrix}
+   = \begin{pmatrix}\frac{1}{2} & -1 \\ 0 & 1\end{pmatrix} \neq T^{-1}.$$
 
 4. **Explanation of the Rule:**
    When transforming an object via $T = HS$, $S$ acts first and $H$ acts second: $y = H(Sx)$. To recover the initial state $x$, one must first undo the last layer applied ($H$) using $H^{-1}$, which leaves $Sx$. Only then can $S$ be undone by applying $S^{-1}$. Applying inverses in the wrong order attempts to undo the earlier transformation before the later one has been removed, distorting the coordinates incorrectly.
@@ -369,10 +382,6 @@ Then give an example of a $2\times2$ matrix different from $I$ and $-I$ that sat
    $$A = \begin{pmatrix}0 & 1 \\ 1 & 0\end{pmatrix}.$$
    Notice $A \neq I$ and $A \neq -I$.
 
-3. **Verification by Multiplication:**
-   $$A^2 = \begin{pmatrix}0 & 1 \\ 1 & 0\end{pmatrix}\begin{pmatrix}0 & 1 \\ 1 & 0\end{pmatrix} = \begin{pmatrix}0(0) + 1(1) & 0(1) + 1(0) \\ 1(0) + 0(1) & 1(1) + 0(0)\end{pmatrix} = \begin{pmatrix}1 & 0 \\ 0 & 1\end{pmatrix} = I.$$
-   Hence $A^{-1} = A$.
-
 ---
 
 ### Exercise 15. Two Methods for Solving the Same System
@@ -390,7 +399,14 @@ Compare both solutions, the number of essential steps, and state which method wa
 
 1. **Method 1: Using $A^{-1}b$:**
    - $\det A = 2(3) - 1(1) = 5$.
-   - $A^{-1} = \frac{1}{5}\begin{pmatrix}3 & -1 \\ -1 & 2\end{pmatrix}$.
+   - For a $2\times2$ matrix $\begin{pmatrix}a&b\\c&d\end{pmatrix}$ with nonzero determinant,
+     $\begin{pmatrix}a&b\\c&d\end{pmatrix}^{-1}
+     =\frac{1}{ad-bc}\begin{pmatrix}d&-b\\-c&a\end{pmatrix}$.
+     Here $a=2,b=1,c=1,d=3$, so
+     $$A^{-1}=\frac{1}{2(3)-1(1)}\begin{pmatrix}3&-1\\-1&2\end{pmatrix}
+     =\frac{1}{5}\begin{pmatrix}3 & -1 \\ -1 & 2\end{pmatrix}.$$
+   - Multiplying $Ax=b$ on the left by $A^{-1}$ yields
+     $A^{-1}(Ax)=(A^{-1}A)x=Ix=x=A^{-1}b$, so this method solves the system.
    - $x = A^{-1}b = \frac{1}{5}\begin{pmatrix}3 & -1 \\ -1 & 2\end{pmatrix}\begin{pmatrix}7 \\ 8\end{pmatrix} = \frac{1}{5}\begin{pmatrix}3(7)-1(8) \\ -1(7)+2(8)\end{pmatrix} = \frac{1}{5}\begin{pmatrix}13 \\ 9\end{pmatrix} = \begin{pmatrix}2.6 \\ 1.8\end{pmatrix}$.
 
 2. **Method 2: Using Gaussian Elimination:**

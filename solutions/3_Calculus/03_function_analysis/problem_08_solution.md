@@ -43,17 +43,16 @@ This problem applies foundational mathematical principles:
    - Outer right arm rises from the minimum, crossing the $x$-axis at $x = 2$, and continues upward toward $+\infty$.
 
    ```text
-   y
-   ^  \                         |                         /
-   |   \                        |                        /
-   0 ---*-----------------------*-----------------------*----> x
-      (-2,0)                  (0,0)                  (2,0)
-          \         •         / \         •         /
-           \       /           |           \       /
-            \     /            |            \     /
-             *---'             |             `---*
-          (-sqrt(2),-4)        |         (sqrt(2),-4)
-                           y-axis x=0
+                                 y
+      \                          ^                          /
+       \                         |                         /
+     ---*------------------------*------------------------*----> x
+      (-2,0)                   (0,0)                    (2,0)
+         \           •          /|\          •           /
+          \        .'          / | \          `.        /
+           \     .'              |              `.     /
+            *---'                |                `---*
+        (-sqrt(2),-4)        y-axis x=0           (sqrt(2),-4)
    ```
    The curve is symmetric about the $y$-axis. Each inflection marker lies between a minimum and the central maximum, in the order $-2<-\sqrt2<-\sqrt{2/3}<0<\sqrt{2/3}<\sqrt2<2$.
 

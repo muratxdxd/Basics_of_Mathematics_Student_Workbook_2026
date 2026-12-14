@@ -22,14 +22,17 @@ This problem applies foundational mathematical principles:
    The absolute value leaves the positive portions ($|x| \ge 2$) unchanged, while reflecting the negative dip ($x \in (-2, 2)$) vertically across the $x$-axis, turning the valley at $(0, -4)$ into an inverted parabolic peak at $(0, 4)$.
 
    ```text
-   Original: y=x^2-4                           After absolute value: y=|x^2-4|
-   y                                           y
-   ^  \                |             /         ^   \                 * (0,4)           /
-   |    \              |                 /     |            /        |        \
-   0 ------*-----------+-----------*----> x    0 --------*-----------+-----------*----> x
-           (-2,0)      x=0         (2,0)                 (-2,0)      x=0         (2,0)
-             \         |        /                                    |
-                       * (0,-4)                                      |
+   Original: y = x^2 - 4                       After absolute value: y = |x^2 - 4|
+                     y                                             y
+      \              ^              /              \               ^              /
+       \             |             /                \              * (0,4)       /
+        \            |            /                  \           .' `.          /
+   ------*-----------+-----------*-----> x     -------*---------'--+--`--------*-----> x
+       (-2,0)       x=0        (2,0)                (-2,0)        x=0        (2,0)
+          \          |          /                                  |
+           `-.       |       .-'                                   |
+              `----._*_.----'                                      |
+                   (0,-4)
    ```
    In the original graph, the parabola has outer arms rising toward $+\infty$ for $|x| > 2$ and a negative dip with vertex $(0,-4)$. Applying the absolute value leaves the outer arms unchanged (since $x^2-4 \ge 0$) and reflects the negative dip across the $x$-axis into an upward arch with peak $(0,4)$, joining the outer arms at the sharp corners $(-2,0)$ and $(2,0)$.
 

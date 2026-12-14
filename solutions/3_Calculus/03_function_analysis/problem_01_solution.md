@@ -35,21 +35,20 @@ This problem applies foundational mathematical principles:
 5. **Sketch:**
    The cubic curve rises from $-\infty$ to the local maximum at $(0,2)$, decreases through the inflection point at $(1,0)$ to the local minimum at $(2,-2)$, and then rises continuously toward $+\infty$ for all $x > 2$:
    ```text
-   y
-   ^                         /
-   |                       /   rises to +infinity
-   2                       * (0,2) local maximum
-   |                       |\
-   |                       |  \
-   |                       |    \
-   0 ----------------------+------* (1,0)--------------------> x
-   |                       |        \.
-   |                       |          \
-  -2                       |            * (2,-2) local minimum
-   |                       |              \____ rises to +infinity
+                            y
+                            ^
+                        2   * (0,2) local maximum
+                          .'|\
+                        .'  | \
+                       /    |  \
+   -------------------/-----0---* (1,0)------------------------> x
+                     /      |    \
+                    /       |     \
+                   /       -2      * (2,-2) local minimum
+                  /         |       \____ rises to +infinity
                            x=0
-        increasing on (-infinity,0), decreasing on (0,2),
-                    increasing on (2,infinity)
+         increasing on (-infinity,0), decreasing on (0,2),
+                     increasing on (2,infinity)
    ```
 
 ## 4. Verification and Consistency Checks

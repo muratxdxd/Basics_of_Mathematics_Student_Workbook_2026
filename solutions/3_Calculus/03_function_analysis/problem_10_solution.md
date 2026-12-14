@@ -51,18 +51,18 @@ This problem applies foundational mathematical principles:
    - The positive part lies entirely in $x > 0$: it rises from $(0,0)$ to its global maximum at $(1, 1/2)$, passes inflection point $(\sqrt{3}, \sqrt{3}/4)$, and decreases asymptotically toward $y=0$ as $x \to +\infty$.
 
    ```text
-   y
-   ^                              |    * (1,1/2)
-   |                              |  .' `-.
-   |                              |.'     `-. • (sqrt(3),sqrt(3)/4)
-   0 . . . . . . . . . . . . . . *-'|--------------------------> x
-   |  \                         (0,0)|
-   |    `-.                     |    |
-   |       `-.  •               |    |
-   |          `-.               |    |
-   |             * (-1,-1/2)    |    |
-   |               `-.          |    |
-   |                  `---------|    |
+                                      y
+                                      ^
+                                      |     * (1,1/2)
+                                      |   .' `-.
+                                      | .'      `-. • (sqrt(3),sqrt(3)/4)
+                                      |'           `-. . . . . . . y=0
+   0  . . . . . `-.-------------------*-------------------------------> x
+                   `-.              .'| (0,0)
+           (-sqrt(3),-sqrt(3)/4) • '  |
+                       `-.      .'    |
+                          `-.*-'      |
+                         (-1,-1/2)    |
    ```
    The vertical axis passes through the origin. The negative branch stays left of it, reaching its minimum before rising to $(0,0)$; the positive branch rises to $(1,1/2)$ and then falls toward $y=0$. The feature order is $-\sqrt{3}<-1<0<1<\sqrt{3}$.
    The key $x$-coordinates appear in exact horizontal order: $-\sqrt{3} < -1 < 0 < 1 < \sqrt{3}$ (inflection, minimum, central inflection, maximum, inflection).

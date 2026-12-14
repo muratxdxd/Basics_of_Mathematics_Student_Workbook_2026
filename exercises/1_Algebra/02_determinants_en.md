@@ -24,9 +24,6 @@ Which matrix is invertible? Justify your answer.
    - $\begin{pmatrix}3&-2\\5&4\end{pmatrix}$ is **invertible** because its determinant is $22 \neq 0$.
    - $\begin{pmatrix}1&7\\2&14\end{pmatrix}$ is **not invertible** (singular) because its determinant is $0$.
 
-**Verification:**
-For the second matrix, Row 2 is exactly twice Row 1: $(2, 14) = 2(1, 7)$. Linear dependence between rows confirms the determinant must be 0 and the matrix is non-invertible.
-
 ---
 
 ### Exercise 2. Determinant of a 3×3 Matrix
@@ -132,9 +129,6 @@ find $\det A$ by simplifying the matrix with row operations. At each step, indic
 3. **Compute Determinant of the Upper Triangular Matrix:**
    Since no row swaps or row scalings were used, the determinant is unchanged throughout:
    $$\det A = \det A_3 = 1 \cdot (-3) \cdot (-7) = 21.$$
-
-**Verification:**
-Via Sarrus' Rule: $(1\cdot 1\cdot 2 + 2\cdot 0\cdot (-1) + 3\cdot 2\cdot 4) - (3\cdot 1\cdot (-1) + 1\cdot 0\cdot 4 + 2\cdot 2\cdot 2) = (2 + 0 + 24) - (-3 + 0 + 8) = 26 - 5 = 21$. Confirmed.
 
 ---
 
@@ -342,11 +336,6 @@ using elimination. Record the effect of every row operation used on the value of
 
 2. **Compute Result:**
    $$\det A = \det U = 1 \cdot 1 \cdot 1 = 1.$$
-
-**Verification:**
-Cofactor expansion along column 1 of original matrix:
-$$\det A = 1\cdot(10-0) - 2\cdot(4-0) + 1\cdot(14-15) = 10 - 8 - 1 = 1.$$
-Confirmed.
 
 ---
 

@@ -44,6 +44,7 @@ After solving, substitute the result into all equations and check consistency.
    $$\left[\begin{array}{ccc|c} 1 & 1 & 1 & 6 \\ 2 & -1 & 1 & 3 \\ 1 & 2 & -1 & 2 \end{array}\right].$$
 
 2. **Forward Elimination:**
+   Each row replacement adds a multiple of one equation to another, and swapping rows only changes their order; both operations preserve the system's solution set because they are reversible.
    - $R_2 \leftarrow R_2 - 2R_1$:
      Row 2 becomes $(2-2, -1-2, 1-2 \mid 3-12) = (0, -3, -1 \mid -9)$.
    - $R_3 \leftarrow R_3 - R_1$:
@@ -56,15 +57,11 @@ After solving, substitute the result into all equations and check consistency.
      $$\left[\begin{array}{ccc|c} 1 & 1 & 1 & 6 \\ 0 & 1 & -2 & -4 \\ 0 & 0 & -7 & -21 \end{array}\right].$$
 
 3. **Back-Substitution:**
+   The elimination has produced a triangular system, so solve from its last equation upward:
    - From Row 3: $-7z = -21 \implies z = 3$.
    - From Row 2: $y - 2(3) = -4 \implies y - 6 = -4 \implies y = 2$.
    - From Row 1: $x + 2 + 3 = 6 \implies x + 5 = 6 \implies x = 1$.
    Unique solution: $(x, y, z) = (1, 2, 3)$.
-
-4. **Consistency Verification:**
-   - Equation 1: $1 + 2 + 3 = 6$ (holds).
-   - Equation 2: $2(1) - 2 + 3 = 2 - 2 + 3 = 3$ (holds).
-   - Equation 3: $1 + 2(2) - 3 = 1 + 4 - 3 = 2$ (holds).
 
 ---
 
@@ -290,12 +287,6 @@ Find a polynomial $p(x)=ax^2+bx+c$ whose graph passes through $(0,1)$, $(1,3)$, 
    Then $b = 2 - a = 2 - 2 = 0$.
    The polynomial is:
    $$p(x) = 2x^2 + 1.$$
-
-3. **Verification:**
-   - $p(0) = 2(0)^2 + 1 = 1$ (matches $(0,1)$).
-   - $p(1) = 2(1)^2 + 1 = 3$ (matches $(1,3)$).
-   - $p(2) = 2(2)^2 + 1 = 2(4) + 1 = 9$ (matches $(2,9)$).
-   All three points lie on the graph of $p(x)$.
 
 ---
 

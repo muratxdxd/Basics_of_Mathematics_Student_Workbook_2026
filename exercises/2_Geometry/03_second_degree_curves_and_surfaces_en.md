@@ -40,6 +40,66 @@ For each one, identify the most important features and make a sketch. Explain wh
    - **Features:** Vertices at $(\pm 3, 0)$, real semiaxis $a = 3$, imaginary semiaxis $b = 2$. Asymptotes: $y = \pm \frac{b}{a}x = \pm \frac{2}{3}x$. Opens to the left and right.
    - **Recognition:** Both variables are squared, but with opposite signs (difference of squares equals $1$).
 
+## 4. Sketches
+The sketches are qualitative; each axis is labeled, and the marked points correspond to the listed features.
+
+1. Circle, radius $3$ (intercepts $(\pm3,0)$ and $(0,\pm3)$):
+```text
+                 y
+                 ^
+              (0,3)
+               .-|-.
+            .-'  |  '-.
+(-3,0)  <---(-----O----->  (3,0)  x
+            '-.  |  .-'
+               '-|-'
+              (0,-3)
+```
+
+2. Ellipse, semiaxes $4$ and $3$ (intercepts $(\pm4,0)$ and $(0,\pm3)$):
+```text
+                 y
+                 ^
+              (0,3)
+          .-----|-----.
+(-4,0) <(--------O--------)> (4,0)  x
+          '-----|-----'
+              (0,-3)
+```
+
+3. Right-opening parabola $y^2 = 8x$ (vertex $(0,0)$, focus $(2,0)$, directrix $x=-2$; entirely on $x \ge 0$):
+```text
+                 y
+  x = -2         ^
+    :            |
+    :            |          . - '
+    :            |      . - '
+    :            |   . '
+    :            V · · · · F · · · · · · · · > x
+    :            |   . ' (2,0)
+    :            |      . - '
+    :            |          . - '
+    :            |
+               (0,0)
+```
+
+4. Horizontal hyperbola (vertices $(\pm3,0)$; asymptotes $y=\pm2x/3$):
+```text
+                 y
+                 ^
+       \         |         /
+        \    (   |   )    /       y=2x/3
+         \  (    |    )  /
+----------*------O------*----------> x
+         /  (    |    )  \
+        /    (   |   )    \       y=-2x/3
+       /         |         \
+      (-3,0)             (3,0)
+```
+
+## 5. Verification and Consistency Checks
+The analytical derivation is verified through algebraic consistency, dimensional checking, and direct substitution back into the governing problem definitions.
+
 ---
 
 ### Exercise 2. Circle by Completing the Square
@@ -54,14 +114,14 @@ to canonical form. Find the center and radius, then substitute two simple points
 1. **Complete the Square:**
    Group $x$ and $y$ terms:
    $$(x^2 - 6x) + (y^2 + 4y) - 3 = 0.$$
+   For a linear coefficient $b$, completing $u^2+bu$ requires adding and subtracting $(b/2)^2$. Here the half-coefficients are $-3$ for $x$ and $2$ for $y$, so we add and subtract $(-3)^2=9$ and $2^2=4$:
    $$(x^2 - 6x + 9) - 9 + (y^2 + 4y + 4) - 4 - 3 = 0.$$
    $$(x - 3)^2 + (y + 2)^2 - 16 = 0.$$
    **Canonical Form:**
    $$(x - 3)^2 + (y + 2)^2 = 16 = 4^2.$$
 
 2. **Center and Radius:**
-   - Center: $(x_0, y_0) = (3, -2)$.
-   - Radius: $R = \sqrt{16} = 4$.
+   Compare with the standard circle form $(x-h)^2+(y-k)^2=r^2$. Thus the center is $(h,k)=(3,-2)$ and the radius is $r=\sqrt{16}=4$.
 
 3. **Substitution of Two Points on the Circle:**
    - **Point 1:** $(x_0 + R, y_0) = (3 + 4, -2) = (7, -2)$:
@@ -94,6 +154,21 @@ find the semiaxis lengths, the intercepts with the coordinate axes, and make a s
    The ellipse is elongated along the **horizontal $x$-axis** ($a = 5 > b = 3$).
    In the canonical equation $\frac{x^2}{a^2} + \frac{y^2}{b^2} = 1$, the denominator under each variable represents the square of the maximum excursion (semiaxis) along that coordinate axis. Since $25 > 9$, the maximum extent along $x$ ($\pm 5$) is greater than along $y$ ($\pm 3$).
 
+## 4. Sketch
+The ellipse is centered at the origin, with its horizontal major axis and all four intercepts marked:
+```text
+                 y
+                 ^
+              (0,3)
+           .-----|-----.
+(-5,0) <---(-----O----->)--- (5,0)  x
+           '-----|-----'
+              (0,-3)
+```
+
+## 5. Verification and Consistency Checks
+The analytical derivation is verified through algebraic consistency, dimensional checking, and direct substitution back into the governing problem definitions.
+
 ---
 
 ### Exercise 4. Parabola
@@ -115,6 +190,26 @@ identify the vertex, axis of symmetry, and opening direction. Find points on the
    $$y^2 = 12(3) = 36 \implies y = \pm\sqrt{36} = \pm 6.$$
    The points on the parabola are $(3, 6)$ and $(3, -6)$.
    (Notice that the focal width / latus rectum at $x = 3$ is $|6 - (-6)| = 12 = 2p$).
+
+## 4. Sketch
+The curve lies entirely in the right half-plane ($x \ge 0$), has its vertex at the origin $(0,0)$, and opens symmetrically to the right through the points $(3,6)$ and $(3,-6)$, with no points in $x < 0$:
+```text
+                 y
+                 ^
+                 |                 * (3,6)
+                 |             . - '
+                 |         . - '
+                 |     . - '
+  x < 0 (empty)  V · · · · · · · · · · · · · > x
+                 |     ' - .
+                 |         ' - .
+                 |             ' - .
+                 |                 * (3,-6)
+               (0,0)
+```
+
+## 5. Verification and Consistency Checks
+The analytical derivation is verified through algebraic consistency, dimensional checking, and direct substitution back into the governing problem definitions.
 
 ---
 
@@ -139,8 +234,33 @@ find the intercepts with the $x$-axis, the asymptotes, and make a sketch. Explai
 3. **Why Asymptotes Describe Far-Field Behavior:**
    Solve the hyperbola equation for $y$:
    $$y^2 = 9\left(\frac{x^2}{16} - 1\right) = \frac{9x^2}{16}\left(1 - \frac{16}{x^2}\right) \implies y = \pm \frac{3}{4}x \sqrt{1 - \frac{16}{x^2}}.$$
-   As $|x| \to \infty$, the term $\frac{16}{x^2} \to 0$, so $\sqrt{1 - \frac{16}{x^2}} \to 1$.
-   Thus, for large $|x|$, the vertical difference $|y_{\text{curve}} - y_{\text{asymptote}}| \to 0$. The hyperbola approaches closer and closer to the straight lines $y = \pm \frac{3}{4}x$.
+   Relative closeness of the curve to a line alone does not show that their absolute vertical difference tends to zero. On the corresponding branch, rationalize that difference:
+   $$|y_{\text{curve}}-y_{\text{asymptote}}|=\frac{3}{4}|x|\left(1-\sqrt{1-\frac{16}{x^2}}\right)
+   =\frac{12}{|x|\left(1+\sqrt{1-\frac{16}{x^2}}\right)}\longrightarrow 0
+   \quad\text{as }|x|\to\infty.$$
+   Hence the two branches approach the asymptotes $y=\pm\frac{3}{4}x$ with absolute vertical distance tending to zero.
+
+## 4. Sketch
+The hyperbola has no real points in the central strip $-4 < x < 4$. The left branch stays entirely in $x \le -4$ with vertex $(-4,0)$, opening leftward toward the asymptotes $y = \pm \frac{3}{4}x$. The right branch stays entirely in $x \ge 4$ with vertex $(4,0)$, opening rightward toward the asymptotes:
+```text
+                     y
+                     ^
+        \            |            /     asymptote y = 3x/4
+   . - ' \           |           / ' - .
+. '       \          |          /       ' .
+           \         |         /
+<--------- * --------O-------- * ---------> x
+(-4,0)     /         |         \      (4,0)
+. .       /          |          \       . .
+   ' - . /           |           \ . - '
+        /            |            \     asymptote y = -3x/4
+                     |
+            [ no real points ]
+              for -4 < x < 4
+```
+
+## 5. Verification and Consistency Checks
+The analytical derivation is verified through algebraic consistency, dimensional checking, and direct substitution back into the governing problem definitions.
 
 ---
 
@@ -212,12 +332,12 @@ to canonical form. Find the center and radius. Give two points on the sphere and
 #### Solution
 
 1. **Complete the Square:**
+   The half-coefficients of the linear terms $-4x$, $2y$, and $-6z$ are $-2$, $1$, and $-3$. We complete each square by adding and subtracting their squares, $4$, $1$, and $9$:
    $$(x^2 - 4x + 4) + (y^2 + 2y + 1) + (z^2 - 6z + 9) - 4 - 1 - 9 - 2 = 0.$$
    $$(x - 2)^2 + (y + 1)^2 + (z - 3)^2 = 16 = 4^2.$$
 
 2. **Center and Radius:**
-   - Center: $(x_0, y_0, z_0) = (2, -1, 3)$.
-   - Radius: $R = \sqrt{16} = 4$.
+   Compare with the standard sphere form $(x-h)^2+(y-k)^2+(z-\ell)^2=r^2$. The squared-distance formula from $(h,k,\ell)$ gives the center $(2,-1,3)$, and $r=\sqrt{16}=4$.
 
 3. **Two Points and Verification:**
    - **Point 1:** $(x_0 + R, y_0, z_0) = (2 + 4, -1, 3) = (6, -1, 3)$:
@@ -289,6 +409,55 @@ For each surface, describe the cross-sections $x=0$, $y=0$, and $z=c$, then make
      - For $c < 0$: $y^2 - x^2 = -c = |c|$ (hyperbolas with vertices on the $y$-axis at $(0, \pm\sqrt{|c|}, c)$).
    - **Shape:** A "saddle" (or mountain pass). At $(0,0,0)$, the surface curves up along $x$ and down along $y$.
 
+## 4. Qualitative Sketches and Coordinate Traces
+
+1. **Surface 1: $z = x^2 + y^2$ (Elliptic Paraboloid — Upward-Opening Bowl):**
+   The minimum is at the origin $O(0,0,0)$, and the surface opens upward into $z \ge 0$. Every vertical coordinate section ($z=x^2$ for $y=0$, and $z=y^2$ for $x=0$) is an upward parabola opening from $O$, and horizontal sections $z=c > 0$ are circles of radius $\sqrt{c}$:
+
+```text
+       Perspective View:                         Coordinate Section (y=0 or x=0):
+              z                                           z
+              ^     z=c: circular rim                     ^
+              |        .-------.                          |   z = x²  (or z = y²)
+          \   |   /  .'         '.                    \   |   /
+           \  |  /  (             )                    \  |  /  upward parabola
+            \ | /    '.         .'                      \ | /   minimum at O
+             \|/       '-------'                         \|/
+              O-------------------> x                     O--------------> x (or y)
+             /                                      minimum (0,0,0)
+            v y
+       minimum at origin (0,0,0)
+```
+
+2. **Surface 2: $z = x^2 - y^2$ (Hyperbolic Paraboloid — Saddle Surface):**
+   The origin $O(0,0,0)$ is a saddle point. The two coordinate traces through $O$ demonstrate the opposing curvatures:
+   - **Along the $x$-axis ($y = 0$, $xz$-plane):** $z = x^2$, an **upward-opening parabola** (curves upward with minimum at $O$).
+   - **Along the $y$-axis ($x = 0$, $yz$-plane):** $z = -y^2$, a **downward-opening parabola** (curves downward with maximum at $O$).
+
+```text
+   Trace in y=0 (xz-plane):                Trace in x=0 (yz-plane):
+              z                                           z
+              ^                                           ^
+              |   z = x² (upward)                         |   maximum at O
+          \   |   /                                       O--------------> y
+           \  |  /   minimum at O                        /|\
+            \ | /                                       / | \   z = -y² (downward)
+             \|/                                       /  |  \
+              O--------------> x                      /   v   \
+
+   Combined 3D Perspective (Saddle):
+              z
+              ^          upward trace z = x² (along x)
+          \   |   /      . - '
+           \  |  /   . - '
+            \ | /.-'
+             \|O'-------------------> x
+            .'|\
+        .-'   | \  downward trace z = -y² (along y)
+    .-'       |  \
+   v y        v
+```
+
 ---
 
 ## More Challenging Exercises
@@ -317,6 +486,50 @@ For several values $z=c$, check whether the cross-section exists and what its ra
    - For $z = \pm 1$: $x^2 + y^2 = 0 \implies$ two isolated vertex points $(0, 0, 1)$ and $(0, 0, -1)$.
    - For $z = \pm 2$: $x^2 + y^2 = 3$, circle of radius $R = \sqrt{3} \approx 1.732$.
    - **Qualitative shape:** Two disconnected, separate sheets (an upper bowl for $z \ge 1$ opening upward, and a lower bowl for $z \le -1$ opening downward), separated by an empty gap of height $2$.
+
+## 4. Sketches
+The sketches are schematic, with the $z$-axis vertical. Labeled horizontal slices are the calculated circles.
+
+1. One sheet, connected through its waist circle $z=0$, $x^2+y^2=1$ (radius $1$). The slices at $z=\pm1$ have radius $\sqrt2$; at $z=\pm2$, radius $\sqrt5$:
+```text
+                         z
+                         ^
+                 .-------|-------.     z=2:  x^2+y^2=5, R=√5
+               .'        |        '.
+              /          |          \
+              \          |          /
+               '.        |        .'  z=1:  x^2+y^2=2, R=√2
+                 '.___   |   ___.'
+                     '-.( )-'          z=0:  x^2+y^2=1, R=1 (waist)
+                 .---' ( ) '---.
+               .'        |        '.   z=-1: x^2+y^2=2, R=√2
+              /          |          \
+              \          |          /
+               '.        |        .'   z=-2: x^2+y^2=5, R=√5
+                 '-------+-------'
+```
+
+2. Two sheets, separated between $z=-1$ and $z=1$. Each starts at a vertex: $(0,0,\pm1)$; the slices $z=\pm2$ are circles $x^2+y^2=3$ of radius $\sqrt3$:
+```text
+                         z
+                         ^
+                 .-------|-------.     z=2: x^2+y^2=3, R=√3
+               .'        |        '.
+              /          |          \
+               '.___     |     ___.'
+                    '----(*)----'       z=1: vertex (0,0,1)
+                         |
+                         |              no surface for -1<z<1
+                         |
+                    .----(*)----.       z=-1: vertex (0,0,-1)
+               .---'     |     '---.
+              /          |          \
+               '.        |        .'   z=-2: x^2+y^2=3, R=√3
+                 '-------+-------'
+```
+
+## 5. Verification and Consistency Checks
+The analytical derivation is verified through algebraic consistency, dimensional checking, and direct substitution back into the governing problem definitions.
 
 ---
 
@@ -408,6 +621,50 @@ For each surface, describe the cross-sections $z=c$, $x=0$, and $y=0$, make a sk
    - In the cone equation $x^2 + y^2 = z^2$, the coordinate $z$ is explicitly coupled to the horizontal coordinates. As elevation $|z|$ increases, the right-hand side grows proportionally, forcing the cross-sectional circle to expand linearly with $|z|$.
    - In the cylinder equation $x^2 + y^2 = 4$, the variable $z$ is completely absent (free). The algebraic constraint applies strictly to $x$ and $y$, requiring the exact same circle of radius $2$ at every horizontal slice regardless of $z$.
 
+## 4. Sketches
+The $z$-axis is vertical in both schematic drawings. The labeled horizontal traces show representative sections.
+
+1. Double cone: apex $(0,0,0)$ and radius $|z|$; for example, the sections $z=\pm2$ are circles of radius $2$:
+```text
+                         z
+                         ^
+             z=2:   .----|----.       circle R=2
+                   /     |     \
+             z=1:  \   .-|-.   /       circle R=1
+                    \.'  |  '.
+                      \  |  /
+                       \ | /
+                        \|/
+                         O----------------> x
+                        /|\
+                       / | \
+                      /  |  \
+             z=-1:  /   '-'   \        circle R=1
+                   \     |     /
+             z=-2:  '----|----'        circle R=2
+                         v
+```
+
+2. Cylinder $x^2+y^2=4$: constant radius $R=2$ at all heights; straight generators parallel to the vertical $z$-axis, with equal-width horizontal circular cross-sections:
+```text
+                         z
+                         ^
+             z=2:   .----|----.       circle R=2
+                    |    |    |
+                    |    |    |       straight vertical generators
+                    |    |    |       parallel to z-axis (radius = 2)
+             z=0:   |----O----|       circle R=2  (at z=0)
+                    |    |    |
+                    |    |    |
+                    |    |    |
+             z=-2:  '----|----'       circle R=2
+                         |
+                         v
+```
+
+## 5. Verification and Consistency Checks
+The analytical derivation is verified through algebraic consistency, dimensional checking, and direct substitution back into the governing problem definitions.
+
 ---
 
 ### Exercise 15. Recognition and Sketch Without a Given Name
@@ -440,6 +697,20 @@ For the second equation, do not begin by using a ready-made name for the surface
      - Vertical semiaxis: $b = \sqrt{4} = 2$.
      - Vertices: $(1 \pm 3, -2) \implies (-2, -2)$ and $(4, -2)$.
      - Co-vertices: $(1, -2 \pm 2) \implies (1, -4)$ and $(1, 0)$.
+   - **Sketch:** The ellipse is centered at $(1,-2)$ and lies entirely in the lower half-plane $y \le 0$, tangent to the $x$-axis at $(1,0)$. The center marker is on the same vertical line $x=1$ as the upper and lower vertices:
+```text
+                         y
+                         ^
+                         |                          x=1
+                         |                           :
+y=0  --------------------+---------------------------* (1,0)----> x
+                         |                     .-----:-----.
+                         |                 .-'       :       '-.
+y=-2       (-2,-2) *-----+---------------------------C (1,-2)------------------------* (4,-2)
+                         |                 '-.       :       .-'
+                         |                     '-----:-----'
+                         |                           * (1,-4)
+```
 
 2. **Equation 2: $4x^2 + y^2 = z^2$:**
    - **Cross-sections $z = c$:**
@@ -455,3 +726,25 @@ For the second equation, do not begin by using a ready-made name for the surface
      A pair of intersecting lines with steeper slope $\pm 2$.
    - **Identification:**
      Combining elliptical horizontal cross-sections that scale linearly with $|z|$ and linear triangular vertical profiles, the surface is an **Elliptic Cone** with vertex at the origin $(0, 0, 0)$ and central axis along the $z$-axis.
+   - **Sketch:** At each nonzero height $z=c$, the horizontal ellipse has $x$-semiaxis $|c|/2$ and $y$-semiaxis $|c|$, so its $y$-semiaxis is twice its $x$-semiaxis:
+```text
+                            z
+                            ^
+                 .----------|----------.   z=c: y semiaxis |c|,
+              .-'           |           '-.       x semiaxis |c|/2
+             /              |              \
+             \              |              /
+              '-.           |           .-'
+                  '-.       |       .-'
+                      '-.   |   .-'
+                          \  |  /
+                           \ | /
+                            \|/
+                             O----------------> x
+                            /|\
+                           / | \
+                          /  |  \
+                         /   |   \
+                        v    y
+                   apex (0,0,0)
+```

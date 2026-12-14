@@ -111,7 +111,8 @@ Write the volume as a function of $x$, determine the physically meaningful domai
    - Candidate 2: $x_2 = \frac{35 + 5\sqrt{13}}{3} \approx \frac{35 + 18.028}{3} \approx 17.676\text{ cm} \notin (0, 15)$.
    Check second derivative at $x_1$:
    $$V''(x) = 24x - 280 \implies V''(5.657) \approx 24(5.657) - 280 = 135.77 - 280 = -144.23 < 0.$$
-   The maximum volume occurs at $x = \frac{35 - 5\sqrt{13}}{3} \approx 5.66\text{ cm}$, yielding volume $V \approx 3032.3\text{ cm}^3$.
+   This second-derivative test establishes a local maximum. For the global conclusion, the other root is $x_2\approx17.676>15$, so on the admissible interval $(0,15)$ the derivative is positive before $x_1$ and negative after it: the quadratic factor $3x^2-70x+300$ opens upward and has roots $x_1<x_2$. Hence $V$ increases up to $x_1$ and decreases from $x_1$ to $15$. Also, $V(x)\to0$ as $x\to0^+$ and as $x\to15^-$. Therefore $x_1$ gives the global maximum on the physical domain:
+   $$x=\frac{35-5\sqrt{13}}{3}\approx5.66\text{ cm},\qquad V\approx3032.3\text{ cm}^3.$$
 
 ---
 
@@ -319,8 +320,9 @@ Build a cost function depending on the point where the cable comes out of the wa
    - Underwater length: $d_w = \sqrt{100^2 + x^2}$.
    - Land length: $d_L = 500 - x$.
    Let the cost per meter on land be $c$, and underwater be $2c$.
-   Total cost (divided by $c$):
+   Define the normalized cost (total cost divided by $c$) as
    $$C(x) = 2\sqrt{10\,000 + x^2} + (500 - x).$$
+   Thus the actual total cost is $cC(x)$.
 
 2. **Domain:**
    The cable emergence point $x$ must lie between the perpendicular crossing and target $B$:
@@ -334,15 +336,6 @@ Build a cost function depending on the point where the cable comes out of the wa
    Square both sides:
    $$4x^2 = 10\,000 + x^2 \implies 3x^2 = 10\,000 \implies x^2 = \frac{10\,000}{3} \implies x = \frac{100}{\sqrt{3}} = \frac{100\sqrt{3}}{3} \approx 57.74\text{ m}.$$
    Notice $x \approx 57.74 \in [0, 500]$.
-
-4. **Verification of Minimum:**
-   - At critical point $x \approx 57.74\text{ m}$:
-     $$C(57.74) = 2\sqrt{10000 + 3333.33} + (500 - 57.74) = 2(115.47) + 442.26 = 230.94 + 442.26 = 673.2c.$$
-   - At boundary $x = 0$ (perpendicular water crossing, then all land):
-     $$C(0) = 2(100) + 500 = 700c > 673.2c.$$
-   - At boundary $x = 500$ (direct water diagonal to $B$):
-     $$C(500) = 2\sqrt{100^2 + 500^2} + 0 = 2\sqrt{260\,000} \approx 2(509.90) = 1019.8c > 673.2c.$$
-   The minimum cost is achieved when the cable emerges at $x = \frac{100\sqrt{3}}{3} \approx 57.74\text{ m}$ downstream from the point opposite $A$. (This corresponds to an underwater trajectory angled at $\theta = 30^\circ$ to the river bank, satisfying Snell's Law $\cos\theta = \frac{c_{\text{land}}}{c_{\text{water}}} = \frac{1}{2}$).
 
 ---
 
@@ -435,14 +428,36 @@ Finally, indicate which part of the solution required modeling the problem and w
    - Cost of two perpendicular sides: $2 \times (25\ \mathrm{m} \times 300\ \mathrm{PLN/m}) = 15\,000\ \mathrm{PLN}$.
    - The optimum splits the budget exactly in half ($50\%$ to the parallel side, $50\%$ to the perpendicular sides combined).
 
-7. **Numerical Verification Near the Optimum:**
-   - At $x = 26$: $y = 50 - \frac{130}{6} \approx 28.333\ \mathrm{m} \implies A = 26(28.333) \approx 736.67\ \mathrm{m}^2 < 750$.
-   - At $x = 28$: $y = 50 - \frac{140}{6} \approx 26.667\ \mathrm{m} \implies A = 28(26.667) \approx 746.67\ \mathrm{m}^2 < 750$.
-   - At **$x = 30$**: $y = 25.000\ \mathrm{m} \implies A = 30(25) = \mathbf{750.00\ \mathrm{m}^2}$ (**Global Maximum**).
-   - At $x = 32$: $y = 50 - \frac{160}{6} \approx 23.333\ \mathrm{m} \implies A = 32(23.333) \approx 746.67\ \mathrm{m}^2 < 750$.
-   - At $x = 34$: $y = 50 - \frac{170}{6} \approx 21.667\ \mathrm{m} \implies A = 34(21.667) \approx 736.67\ \mathrm{m}^2 < 750$.
-   The values fall off symmetrically on either side of $x = 30$.
+7. **Objective Graph:**
+   On the domain $0<x<60$, the objective is a downward-opening parabola with excluded endpoint values $A(0)=A(60)=0$ and vertex $(30,750)$:
+   ```text
+   A (m²)
+   ↑
+   750                         ● (30,750)
+   |                       ╭───┴───╮
+   |                    ╭──╯       ╰──╮
+   |                ╭───╯               ╰───╮
+   0 ·············○─────────────────────────○····→ x (m)
+                 0                             60
+              domain endpoints are open
+   ```
 
-8. **Modeling vs. Execution:**
+8. **Computer Verification (not a proof):**
+   After the mathematical analysis, the following reproducible Python calculation evaluates the objective at several points near the optimum:
+   ```python
+   for x in (26, 28, 30, 32, 34):
+       print(x, 50*x - 5*x**2/6)
+   ```
+   Output (area in $\mathrm{m}^2$):
+   ```text
+   26 736.6666666666667
+   28 746.6666666666667
+   30 750.0
+   32 746.6666666666667
+   34 736.6666666666667
+   ```
+   These sampled values are consistent with a maximum at $x=30$; the derivative and concavity argument, not a finite numerical sample, proves global maximality.
+
+9. **Modeling vs. Execution:**
    - **Modeling Phase:** Identifying the variables $x, y$, interpreting the verbal budget constraint ($500x + 600y = 30\,000$), expressing $y$ in terms of $x$, establishing the objective function $A(x) = 50x - \frac{5}{6}x^2$, and recognizing the geometric domain $x \in (0, 60)$. This requires mathematical abstraction and translation.
    - **Execution Phase:** Computing $A'(x)$, setting it to $0$, solving the linear equation $x = 30$, and evaluating $A''(x) = -5/3 < 0$. This is purely algorithmic calculation.
